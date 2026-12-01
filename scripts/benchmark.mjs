@@ -97,7 +97,7 @@ results.push(runBenchmark('Spec Builder (Medium)', () => buildRuleSpec(mediumDoc
 const mediumSpec = buildRuleSpec(mediumDoc);
 results.push(runBenchmark('SVG Reflow Renderer (Desktop)', () => renderSVG(mediumSpec, 'scandi-minimal', { layout: 'desktop' }), 150));
 results.push(runBenchmark('SVG Reflow Renderer (Mobile)', () => renderSVG(mediumSpec, 'midnight', { layout: 'mobile' }), 150));
-results.push(runBenchmark('SVG Reflow Renderer (Dense Studio)', () => renderSVG(mediumSpec, 'aurora-borealis', { layout: 'desktop', density: 'rich' }), 150));
+results.push(runBenchmark('SVG Reflow Renderer (Dense Studio)', () => renderSVG(mediumSpec, 'forest', { layout: 'desktop', density: 'dense' }), 150));
 
 console.log('\n| Task / Benchmark | Avg Latency | Throughput (ops/sec) | Status |');
 console.log('|' + '-'.repeat(30) + '|' + '-'.repeat(15) + '|' + '-'.repeat(24) + '|' + '-'.repeat(10) + '|');

@@ -52,7 +52,7 @@ export const COMMUNITY_TEMPLATES: CustomTemplate[] = [
     author: 'Nordic OpenSource',
     version: '1.0.0',
     tags: ['Minimalist', 'Utility', 'Library', 'Clean'],
-    theme: 'nordic-frost',
+    theme: 'nordic-birch',
     density: 'minimal',
     layout: 'desktop',
     sectionVariants: {
@@ -69,7 +69,7 @@ export const COMMUNITY_TEMPLATES: CustomTemplate[] = [
     author: 'DeepResearch Labs',
     version: '1.3.0',
     tags: ['AI/ML', 'Agents', 'Benchmarks', 'Rich'],
-    theme: 'aurora-borealis',
+    theme: 'forest',
     density: 'dense',
     layout: 'desktop',
     sectionVariants: {
@@ -88,7 +88,7 @@ export const COMMUNITY_TEMPLATES: CustomTemplate[] = [
     author: 'MobileApp Guild',
     version: '1.0.0',
     tags: ['Mobile', 'iOS', 'Android', 'QR'],
-    theme: 'fjord-deep',
+    theme: 'fjord-slate',
     density: 'medium',
     layout: 'mobile',
     sectionVariants: {
@@ -106,7 +106,7 @@ export const COMMUNITY_TEMPLATES: CustomTemplate[] = [
     author: 'Enterprise Infosec',
     version: '1.1.0',
     tags: ['Security', 'Enterprise', 'Compliance', 'Audit'],
-    theme: 'obsidian-slate',
+    theme: 'github-dark',
     density: 'medium',
     layout: 'desktop',
     sectionVariants: {

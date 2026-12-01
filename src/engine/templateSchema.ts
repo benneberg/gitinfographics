@@ -58,7 +58,7 @@ export const TEMPLATE_JSON_SCHEMA = {
     theme: { type: 'string' },
     density: {
       type: 'string',
-      enum: ['minimal', 'balanced', 'rich']
+      enum: ['minimal', 'medium', 'dense']
     },
     layout: {
       type: 'string',
@@ -130,9 +130,16 @@ export function validateTemplate(data: unknown): {
     errors.push('Missing or invalid "theme" (string required)');
   }
 
-  const validDensities = ['minimal', 'balanced', 'rich'];
-  if (!obj.density || !validDensities.includes(obj.density)) {
-    errors.push(`Invalid density: "${obj.density}". Must be one of: minimal, balanced, rich`);
+  const densityAliasMap: Record<string, VisualDensity> = {
+    minimal: 'minimal',
+    medium: 'medium',
+    dense: 'dense',
+    balanced: 'medium',
+    rich: 'dense'
+  };
+  const normalizedDensity = typeof obj.density === 'string' ? densityAliasMap[obj.density] : undefined;
+  if (!normalizedDensity) {
+    errors.push(`Invalid density: "${obj.density}". Must be one of: minimal, medium, dense`);
   }
 
   if (obj.sectionVariants && typeof obj.sectionVariants !== 'object') {
@@ -151,7 +158,7 @@ export function validateTemplate(data: unknown): {
     version: typeof obj.version === 'string' ? obj.version : '1.0.0',
     tags: Array.isArray(obj.tags) ? obj.tags.map(String) : ['custom'],
     theme: String(obj.theme),
-    density: obj.density as VisualDensity,
+    density: normalizedDensity!,
     layout: ['desktop', 'mobile', 'auto'].includes(obj.layout) ? obj.layout : 'desktop',
     sectionVariants: typeof obj.sectionVariants === 'object' && obj.sectionVariants ? obj.sectionVariants : {},
     disabledSections: Array.isArray(obj.disabledSections) ? obj.disabledSections.map(String) : [],

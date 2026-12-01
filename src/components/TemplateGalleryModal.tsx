@@ -140,11 +140,9 @@ export const TemplateGalleryModal: React.FC<TemplateGalleryModalProps> = ({
   };
 
   const handleDeleteTemplate = (id: string, name: string) => {
-    if (confirm(`Delete custom template "${name}"?`)) {
-      TemplateManager.deleteCustomTemplate(id);
-      refreshCustomTemplates();
-      onShowToast(`Deleted template "${name}"`, 'info');
-    }
+    TemplateManager.deleteCustomTemplate(id);
+    refreshCustomTemplates();
+    onShowToast(`Deleted template "${name}"`, 'info');
   };
 
   const handleDownloadTemplate = (template: CustomTemplate) => {
