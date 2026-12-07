@@ -1,42 +1,15 @@
 import { ParsedDoc, DocSection, TableData, SectionType } from './types';
+import { classifySec } from './classifier';
+import { cleanMarkdownText } from './text';
 
 /**
- * Strips markdown links, bold, italics, code fences, blockquotes, bullets, and URLs.
- * Zero DOM dependencies, works in Node, browser, and edge workers.
- */
-export function cleanMarkdownText(s: string): string {
-  if (!s) return '';
-  return s
-    // Strip leading blockquotes
-    .replace(/^>+\s*/, '')
-    // Strip markdown links [label](url) -> label
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    // Strip bare angle links <https://...>
-    .replace(/<https?:\/\/[^>]+>/g, '')
-    // Strip bold & italic markers
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/__([^_]+)__/g, '$1')
-    .replace(/_([^_]+)_/g, '$1')
-    // Strip inline code `code` -> code
-    .replace(/`([^`]+)`/g, '$1')
-    // Strip leading list bullet chars or checkboxes (requires space so **bold is preserved)
-    .replace(/^(\s*[-*+•]|\s*\d+\.)\s+/, '')
-    .replace(/^\[[ xX]\]\s*/, '')
-    // Clean any stray asterisks
-    .replace(/\*+/g, '')
-    // Clean redundant spaces
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-/**
- * Zero-DOM Markdown Parser for technical repositories and READMEs.
- * - Defensive HTML tag filtering.
- * - Early & inline badge/image extraction.
- * - Code-block parsing with language normalization and line capping.
- * - Lightweight nested-list tracking.
- * - Defensive table parser.
+ * 1. Enhanced Markdown Parser
+ * - Safer HTML skipping (only skips obvious non-content tags).
+ * - Badge/image collection works in the first ~20 lines, not only before the first heading.
+ * - Code-block language normalized.
+ * - Nested-list tracking retained but kept lightweight.
+ * - Table parser more defensive.
+ * - Code blocks capped to prevent pathological READMEs from exploding memory.
  */
 export function parseMD(text: string): ParsedDoc {
   if (!text) {
@@ -205,14 +178,11 @@ export function parseTable(rows: string[]): TableData | null {
 }
 
 /**
- * Smart Truncation: Prioritizes high-value sections (problem, solution, features, tech-stack)
+ * 8. Smart Truncation
+ * Prioritizes high-value sections (problem, solution, features, tech-stack)
  * when README exceeds maximum length.
  */
-export function smartTrunc(
-  text: string,
-  max: number,
-  classifier?: (s: { title: string; content?: string[]; lists?: string[]; rawText?: string }) => SectionType
-): string {
+export function smartTrunc(text: string, max: number): string {
   if (!text || text.length <= max) return text;
 
   const lines = text.split('\n');
@@ -248,66 +218,76 @@ export function smartTrunc(
     type: SectionType;
   }
 
-  const sections: SecItem[] = [];
-  let curSec: string[] = [];
-  let curTitle = '';
+  const secs: SecItem[] = [];
+  let cur: string[] = [];
 
   for (let i = 1; i < lines.length; i++) {
     const l = lines[i];
-    if (/^##\s+/.test(l)) {
-      if (curSec.length) {
-        const type: SectionType = classifier
-          ? classifier({ title: curTitle, rawText: curSec.join(' ') })
-          : defaultClassify(curTitle);
-        sections.push({ lines: curSec, pri: pri[type] || 1, type });
+    if (/^#{2,3}\s+/.test(l)) {
+      if (cur.length) {
+        const title = cur[0].replace(/^#+\s*/, '');
+        const type = classifySec({
+          level: 2,
+          title: title,
+          content: [],
+          lists: [],
+          nestedLists: [],
+          codeBlocks: [],
+          images: [],
+          tables: [],
+          rawText: cur.slice(1).join(' '),
+          lineIndex: i,
+          totalLinesHint: lines.length
+        });
+        secs.push({ lines: cur, pri: pri[type] || 1, type: type });
+        cur = [];
       }
-      curSec = [l];
-      curTitle = l.replace(/^##\s+/, '').trim();
+      cur = [l];
     } else {
-      curSec.push(l);
+      cur.push(l);
     }
   }
-
-  if (curSec.length) {
-    const type: SectionType = classifier
-      ? classifier({ title: curTitle, rawText: curSec.join(' ') })
-      : defaultClassify(curTitle);
-    sections.push({ lines: curSec, pri: pri[type] || 1, type });
+  if (cur.length) {
+    const title = cur[0].replace(/^#+\s*/, '');
+    const type = classifySec({
+      level: 2,
+      title: title,
+      content: [],
+      lists: [],
+      nestedLists: [],
+      codeBlocks: [],
+      images: [],
+      tables: [],
+      rawText: cur.slice(1).join(' '),
+      lineIndex: lines.length,
+      totalLinesHint: lines.length
+    });
+    secs.push({ lines: cur, pri: pri[type] || 1, type: type });
   }
 
-  // Sort by priority descending
-  sections.sort((a, b) => b.pri - a.pri);
+  secs.sort((a, b) => b.pri - a.pri);
 
-  for (const s of sections) {
-    const secText = s.lines.join('\n');
-    if (len + secText.length + 1 <= max) {
-      result.push(secText);
-      len += secText.length + 1;
+  for (let j = 0; j < secs.length; j++) {
+    const sec = secs[j];
+    const secText = sec.lines.join('\n') + '\n';
+    if (len + secText.length <= max) {
+      result = result.concat(sec.lines);
+      len += secText.length;
     } else {
-      const rem = max - len - 10;
-      if (rem > 100) {
-        result.push(secText.slice(0, rem) + '\n...');
+      const remaining = max - len - 40;
+      if (remaining > 80 && sec.lines.length > 1) {
+        const partial = [sec.lines[0]];
+        let partialLen = sec.lines[0].length;
+        for (let k = 1; k < sec.lines.length && partialLen < remaining; k++) {
+          partial.push(sec.lines[k]);
+          partialLen += sec.lines[k].length + 1;
+        }
+        if (partial.length > 1) partial.push('...');
+        result = result.concat(partial);
       }
       break;
     }
   }
 
-  return result.join('\n\n');
-}
-
-function defaultClassify(title: string): SectionType {
-  const t = title.toLowerCase();
-  if (/problem|why|pain|challenge/.test(t)) return 'problem';
-  if (/solution|what|overview|about/.test(t)) return 'solution';
-  if (/feature|highlight|capability/.test(t)) return 'features';
-  if (/tech|stack|built with|dependencies/.test(t)) return 'tech-stack';
-  if (/bench|metric|stat|perf/.test(t)) return 'metrics';
-  if (/arch|design|flow|concept/.test(t)) return 'architecture';
-  if (/install|getting started|quickstart/.test(t)) return 'getting-started';
-  if (/usage|example|how to/.test(t)) return 'usage';
-  if (/api|sdk|reference/.test(t)) return 'api';
-  if (/road|future|todo/.test(t)) return 'roadmap';
-  if (/contribut/.test(t)) return 'contributing';
-  if (/license/.test(t)) return 'license';
-  return 'generic';
+  return result.join('\n');
 }
