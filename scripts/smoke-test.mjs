@@ -8,13 +8,45 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gi-smoke-'));
-const run = (cmd, cwd = tmp) => execSync(cmd, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+const cleanEnv = Object.fromEntries(
+  Object.entries(process.env).filter(
+    ([k]) =>
+      !k.startsWith('npm_package_') &&
+      !k.startsWith('npm_lifecycle_') &&
+      k !== 'npm_command' &&
+      k !== 'npm_config_local_prefix' &&
+      k !== 'npm_config_workspace' &&
+      k !== 'npm_config_workspaces',
+  ),
+);
+const run = (cmd, cwd = tmp) =>
+  execSync(cmd, { cwd, env: cleanEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const names = ['parser', 'analyzer', 'renderer', 'cli'];
 
 console.log(`[smoke] workdir ${tmp}`);
+const packBase = path.join(tmp, 'tarballs');
+fs.mkdirSync(packBase, { recursive: true });
 const tarballs = names.map((n) => {
-  const out = run('npm pack --json --pack-destination ' + JSON.stringify(tmp), path.join(root, 'packages', n));
-  return path.join(tmp, JSON.parse(out)[0].filename);
+  const pkgPackDir = path.join(packBase, n);
+  fs.mkdirSync(pkgPackDir, { recursive: true });
+  const out = run(
+    'npm pack --workspaces=false --json --pack-destination ' + JSON.stringify(pkgPackDir),
+    path.join(root, 'packages', n),
+  );
+  let filename;
+  try {
+    const parsed = JSON.parse(out);
+    filename = Array.isArray(parsed) ? parsed[0]?.filename : parsed?.filename;
+  } catch {
+    // Fall back to reading the generated .tgz directly from pkgPackDir
+  }
+  if (!filename) {
+    filename = fs.readdirSync(pkgPackDir).find((f) => f.endsWith('.tgz'));
+  }
+  if (!filename) {
+    throw new Error(`npm pack did not produce a .tgz for packages/${n}. Output:\n${out}`);
+  }
+  return path.join(pkgPackDir, filename);
 });
 
 fs.writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({ name: 'smoke', private: true, type: 'module' }));
