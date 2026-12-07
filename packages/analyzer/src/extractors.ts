@@ -1,18 +1,21 @@
-import { BadgeItem, FeatureItem, MetricItem, ParsedDoc } from './types';
 import { cleanMarkdownText } from '@gitinfographics/parser';
-
-export { cleanMarkdownText };
+import { BadgeItem, FeatureItem, MetricItem, ParsedDoc } from './types';
 
 export function trunc(s: string, max: number): string {
   if (!s) return '';
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
 }
 
+export { cleanMarkdownText };
+
 /**
- * Advanced Metric Extraction:
- * - 14 regex metric miners (percentages, counts, latencies, multipliers, versions).
+ * 3. Advanced Metric Extraction
+ * Refinements:
+ * - Cleaner canonical labels.
+ * - Better number normalization.
+ * - Range / “X per Y” / multiplier support.
  * - Label normalization for deduplication.
- * - Rejection of false positives.
+ * - Strict rejection of false positives (e.g. "0 Increase", bare numbers).
  */
 export function extractMetrics(text: string): MetricItem[] {
   if (!text) return [];
@@ -88,7 +91,7 @@ export function extractMetrics(text: string): MetricItem[] {
 }
 
 /**
- * Badge -> metric mining (shields.io, coverage badges, etc.)
+ * 9. Badge -> metric mining
  */
 export function extractMetricsFromBadges(badges: BadgeItem[]): MetricItem[] {
   const metrics: MetricItem[] = [];
@@ -112,7 +115,9 @@ export function extractMetricsFromBadges(badges: BadgeItem[]): MetricItem[] {
 }
 
 /**
- * Feature Extraction: Extracts clean title & description from bold, links, bullets, colons, checkboxes.
+ * 4. Smarter Feature Extraction
+ * Extracts clean title & description from bold, links, bullets, colons, checkboxes
+ * Strips all markdown syntax so titles like `[PURPOSE.md](./PURPOSE.md)` become clean `PURPOSE.md`.
  */
 export function splitFeat(text: string): FeatureItem {
   if (!text) return { title: '', description: '' };
@@ -145,7 +150,7 @@ export function splitFeat(text: string): FeatureItem {
   }
 
   // Dash / em-dash / colon
-  const sep = clean.match(/^(.+?)\s*[—–:-]\s*(.+)$/);
+  const sep = clean.match(/^(.+?)(?:\s+[-–—]\s+|\s*[—–:]\s*)(.+)$/);
   if (sep) {
     const t = cleanMarkdownText(sep[1]);
     const d = cleanMarkdownText(sep[2]);
@@ -163,7 +168,7 @@ export function splitFeat(text: string): FeatureItem {
     }
   }
 
-  const c = cleanMarkdownText(clean.replace(/\*+/g, '').trim());
+  const c = cleanMarkdownText(clean.replace(/\*+/g, '').trim()).replace(/\s*[:：]\s*$/, '');
   if (c.length > 70) return { title: trunc(c, 65), description: '' };
   return { title: c, description: '' };
 }
@@ -178,7 +183,7 @@ export const TECH_KW: string[] = [
 ];
 
 /**
- * Smarter Tech Extraction:
+ * 4. Smarter Tech Extraction
  * Looks for keywords, package.json dependencies, requirements.txt, Dockerfiles, and file extensions
  */
 export function extractTechAdvanced(doc: ParsedDoc): string[] {
@@ -238,9 +243,9 @@ export function extractTechAdvanced(doc: ParsedDoc): string[] {
       }
 
       // Dockerfile
-      const froms = content.match(/FROM\s+([a-z0-9_./-]+(?::[a-z0-9_.-]+)?)/gi) || [];
+      const froms = content.match(/^[ \t]*FROM[ \t]+(?:--platform=\S+[ \t]+)?[a-z0-9_./-]+(?::[a-z0-9_.-]+)?/gm) || [];
       froms.forEach((m) => {
-        const img = m.replace(/FROM\s+/i, '').split(':')[0];
+        const img = m.replace(/^[ \t]*FROM[ \t]+(?:--platform=\S+[ \t]+)?/, '').split(':')[0];
         if (img && !/^(scratch|alpine|ubuntu|debian|node|python|golang)$/i.test(img)) add(img);
       });
     });

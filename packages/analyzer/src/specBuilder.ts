@@ -10,7 +10,8 @@ import {
   ComparisonRow,
   SpecSection,
   SectionSource,
-  SmartRecommendation
+  SmartRecommendation,
+  GroundingMetrics
 } from './types';
 import { classifySec } from './classifier';
 import {
@@ -20,6 +21,7 @@ import {
   extractTechAdvanced,
   trunc
 } from './extractors';
+import { PluginRegistry } from './plugins';
 
 /**
  * Heuristic detector choosing the ideal visual layout based on repository characteristics.
@@ -94,7 +96,7 @@ export function detectSmartLayout(
 }
 
 /**
- * Intelligent Spec Builder:
+ * 5. Intelligent Spec Builder
  * Assembles rule-based specification from parsed document, variants, and GitHub metadata.
  */
 export function buildRuleSpec(
@@ -205,6 +207,16 @@ export function buildRuleSpec(
   if (doc.badges && doc.badges.length) {
     metrics = metrics.concat(extractMetricsFromBadges(doc.badges));
   }
+  // Plugin System: extensible metric extractors
+  try {
+    const fullText = (doc.title || '') + ' ' + (doc.subtitle || '') + ' ' + (doc.sections || []).map(s => (s.rawText || '') + ' ' + (s.lists || []).join(' ')).join(' ');
+    const pluginMetrics = PluginRegistry.runMetricExtractors(fullText, { parsedDoc: doc, githubMeta: ghMeta });
+    if (pluginMetrics.length > 0) {
+      metrics = metrics.concat(pluginMetrics);
+    }
+  } catch (e) {
+    console.warn('Plugin metric extraction error:', e);
+  }
   // Deduplicate
   const mSeen: Record<string, boolean> = {};
   metrics = metrics.filter((m) => {
@@ -246,17 +258,19 @@ export function buildRuleSpec(
       }
     }
   }
-  // Tables → features
+  // Tables → features. Work on a copy: buildRuleSpec must never mutate the parsed document,
+  // otherwise building twice from the same ParsedDoc would duplicate table rows.
+  const featLists: string[] = featSrc ? [...(featSrc.lists || [])] : [];
   if (featSrc && featSrc.tables && featSrc.tables.length) {
     featSrc.tables.forEach((tbl) => {
       if (!tbl || !tbl.rows) return;
       tbl.rows.forEach((row) => {
-        if (row[0]) featSrc!.lists.push(row[0] + (row[1] ? ' — ' + row[1] : ''));
+        if (row[0]) featLists.push(row[0] + (row[1] ? ' — ' + row[1] : ''));
       });
     });
   }
 
-  if (featSrc && (featSrc.lists || []).length >= minFeats) {
+  if (featSrc && featLists.length >= minFeats) {
     const v = ((vmap && vmap['features']) || 0) % 3;
     const cnt = v === 0 ? 6 : v === 1 ? 4 : 8;
     const cols = v === 1 ? 2 : v === 2 ? 4 : 3;
@@ -265,13 +279,13 @@ export function buildRuleSpec(
       type: 'features',
       title: featSrc.title,
       columns: cols,
-      items: featSrc.lists.slice(0, cnt).map((f) => splitFeat(f)),
+      items: featLists.slice(0, cnt).map((f) => splitFeat(f)),
       source: {
         sectionTitle: featSrc.title,
         sourceType: v === 2 ? 'Grid Matrix Capability Parser' : 'Capability List Parser',
         lineIndex: featSrc.lineIndex,
-        confidence: Math.min(98, 82 + featSrc.lists.length * 2),
-        signalReason: `Extracted ${featSrc.lists.length} bullet capability points into ${cols}-column layout`
+        confidence: Math.min(98, 82 + featLists.length * 2),
+        signalReason: `Extracted ${featLists.length} bullet capability points into ${cols}-column layout`
       }
     });
   }
@@ -348,7 +362,7 @@ export function buildRuleSpec(
     const items = (api.lists || []).map((l) => splitFeat(l));
     if (api.tables && api.tables[0]) {
       api.tables[0].rows.forEach((r) => {
-        if (r[0]) items.push({ title: r[0], description: r[1] || '' });
+        if (r[0]) items.push(splitFeat(r[0] + (r[1] ? ' — ' + r[1] : '')));
       });
     }
     if (items.length >= 2) {
@@ -572,7 +586,7 @@ export function buildRuleSpec(
 }
 
 /**
- * GitHub Metadata Enrichment:
+ * 7. GitHub Metadata Enrichment
  * Merges repo statistics (stars, forks, open issues, license, etc.)
  */
 export function mergeGHMeta(spec: InfographicSpec, ghMeta: GitHubMeta): InfographicSpec {
@@ -652,7 +666,7 @@ export function mergeGHMeta(spec: InfographicSpec, ghMeta: GitHubMeta): Infograp
     }
   }
 
-  // Safety check: if stats has 0 items, remove it
+  // Safety check from Section 7: if stats has 0 items, remove it
   if (statsSec && statsSec.items.length < 1) {
     spec.sections = spec.sections.filter((s) => s.id !== 'stats');
   }
