@@ -1,0 +1,49 @@
+{
+  "name": "gitinfographics",
+  "version": "1.0.0",
+  "description": "Deterministic, no-AI CLI that turns a README or GitHub repo into a clean SVG or PNG infographic.",
+  "type": "module",
+  "bin": {
+    "gitinfographics": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-cli.mjs",
+    "test": "vitest run"
+  },
+  "optionalDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benneberg/gitinfographics.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/benneberg/gitinfographics#readme",
+  "bugs": {
+    "url": "https://github.com/benneberg/gitinfographics/issues"
+  },
+  "keywords": [
+    "cli",
+    "infographic",
+    "readme",
+    "github",
+    "svg",
+    "png",
+    "deterministic",
+    "github-action",
+    "gitinfographics"
+  ],
+  "author": "benneberg",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
