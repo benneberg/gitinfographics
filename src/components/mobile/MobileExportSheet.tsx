@@ -14,7 +14,7 @@ import {
   X
 } from 'lucide-react';
 import { VisualFormatPicker } from './VisualFormatPicker';
-import { InfographicSpec } from '../../engine/types';
+import { InfographicSpec } from '@gitinfographics/renderer';
 import { triggerHaptic } from '../../ui/haptics';
 
 interface MobileExportSheetProps {

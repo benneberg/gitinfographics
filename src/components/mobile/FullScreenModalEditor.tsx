@@ -10,7 +10,7 @@ import {
   Plus,
   Code2
 } from 'lucide-react';
-import { ParsedDoc, GitHubMeta } from '../../engine/types';
+import { ParsedDoc, GitHubMeta } from '@gitinfographics/renderer';
 import { SAMPLE_READMES, SampleReadme } from '../../engine/samples';
 import { triggerHaptic } from '../../ui/haptics';
 

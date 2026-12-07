@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Check, ChevronLeft, ChevronRight, Palette, Sparkles } from 'lucide-react';
-import { THEMES } from '../../engine/themes';
+import { THEMES } from '@gitinfographics/renderer';
 import { triggerHaptic } from '../../ui/haptics';
 
 interface ThemeCarouselProps {
