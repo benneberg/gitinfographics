@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="svg-mobile-title" aria-describedby="svg-mobile-desc" viewBox="0 0 400 2049" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="" style="max-width: 100%; height: auto; display: block; background-color:#FAFAF9; border-radius: 16px;">
+  <title id="svg-mobile-title">GitInfoGraphics - Mobile Infographic</title>
+  <desc id="svg-mobile-desc">Project: GitInfoGraphics. Overview: Turn a README into a clean SVG or PNG infographic. Deterministic, offline, no AI, no API key. Use it in the browser, from the command line, or as a GitHub Action.. Problem: Good repositories deserve a good first impression, but most of us have no time to design one for every project. GitInfoGraphics reads your README, finds the problem, features, met…. Solution: A five-stage, rule-based pipeline (no model, no network): parse, classify sections, extract metrics and tech, build a spec, render SVG. See ARCHITECTURE.md for the details.. Features: Deterministic: the same README always produces the same bytes, so the graphic can live in git and diffs stay meaningful.; No AI, no keys, no network: a rule-based pipeline parses, classifies, extracts and lays out everything locally.; Desktop and mobile layouts: 880 px multi-column and 400 px single-column, with 13 themes.; Four ways to run it: browser studio, command-line tool, GitHub Action and npm packages.; Accessible output: titles, descriptions and ARIA roles in every SVG, plus a built-in WCAG contrast audit.; Safe to inline: text is escaped and links are restricted to http(s).. Tech stack: TypeScript, Node.js, React, Vite, esbuild. Steps: Step 1 Open the studio or run npx gitinfographics generate --input READ…: ; Step 2 Pick a theme and layout, then export SVG or PNG.: ; Step 3 Embed the result in your README with the snippet below, or let t…: . Pipeline in detail: Pipeline diagram See ARCHITECTURE.md for full algorithmic specifications and design decisions. . As a library: gitinfographics CLI (SVG and PNG). Bundles the three packages below, no runtime dependencies.; @gitinfographics/parser Defensive Markdown parser and section classifier.; @gitinfographics/analyzer Metric and tech extraction, plugin registry, infographic spec builder.; @gitinfographics/renderer SVG renderer, themes, QR codes, WCAG contrast audit..</desc>
+  
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Fira+Code:wght@400;500;600&amp;display=swap');
+      .font-sans { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Fira Code', monospace; }
+      
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes gigFadeIn {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+        .gig-animated .gig-hero {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec:nth-of-type(1) { animation-delay: 0.03s; }
+        .gig-animated .gig-sec:nth-of-type(2) { animation-delay: 0.06s; }
+        .gig-animated .gig-sec:nth-of-type(3) { animation-delay: 0.09s; }
+        .gig-animated .gig-sec:nth-of-type(4) { animation-delay: 0.12s; }
+        .gig-animated .gig-sec:nth-of-type(5) { animation-delay: 0.15s; }
+        .gig-animated .gig-sec:nth-of-type(6) { animation-delay: 0.18s; }
+        .gig-animated .gig-sec:nth-of-type(n+7) { animation-delay: 0.21s; }
+      }
+      .gig-interactive {
+        transition: opacity 0.2s ease;
+        cursor: default;
+      }
+      .gig-interactive:hover {
+        opacity: 0.92;
+      }
+      .gig-sec {
+        outline: none;
+        cursor: default;
+      }
+      .gig-sec:focus-visible, .gig-sec:focus {
+        outline: 2px solid #1C1917;
+        outline-offset: 4px;
+      }
+      @media print {
+        svg { background-color: #FFFFFF !important; }
+        .gig-interactive:hover { opacity: 1 !important; }
+      }
+  
+    </style>
+    <linearGradient id="accentGradM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1C1917" />
+      <stop offset="100%" stop-color="#44403C" />
+    </linearGradient>
+    <linearGradient id="cardGradM" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
+    </linearGradient>
+    <filter id="softShadowM" x="-3%" y="-3%" width="106%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000000" flood-opacity="0.04" />
+    </filter>
+    
+    <pattern id="dotGridM" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#000000" opacity="0.035"/>
+    </pattern>
+    
+  </defs>
+  <!-- Background rect with clean hairline border -->
+  <rect width="400" height="2049" rx="16" fill="#FAFAF9"/>
+  <rect width="400" height="2049" rx="16" fill="url(#dotGridM)"/>
+  <rect width="398" height="2047" x="1" y="1" rx="15" fill="none" stroke="#E7E5E4" stroke-width="1"/>
+  <g class="gig-hero"><g id="sec-hero-mobile" class="font-sans">
+    
+  
+    <!-- Top badge bar -->
+    <g class="gig-badge-anim gig-interactive">
+      <rect x="16" y="16" width="368" height="24" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="28" cy="28" r="2.5" fill="#3B82F6"/>
+      <text x="36" y="31.5" font-family="'Fira Code', monospace" font-size="9" font-weight="700" fill="#78716C" letter-spacing="1">&gt;_ GITINFOGRAPHICS • v3.2</text>
+      <circle cx="370" cy="28" r="2.5" fill="#10B981"/>
+    </g>
+    <text x="16" y="64" font-size="20" font-weight="800" fill="#1C1917" letter-spacing="-0.4">GitInfoGraphics</text><text x="16" y="92" font-size="12.5" font-weight="400" fill="#78716C">Turn a README into a clean SVG or PNG</text><text x="16" y="110" font-size="12.5" font-weight="400" fill="#78716C">infographic. Deterministic, offline, no</text><text x="16" y="128" font-size="12.5" font-weight="400" fill="#78716C">AI, no API key. Use it in the browser,</text><text x="16" y="146" font-size="12.5" font-weight="400" fill="#78716C">from the command line, or as a GitHub</text><text x="16" y="164" font-size="12.5" font-weight="400" fill="#78716C">Action.</text>
+    <rect x="16" y="190" width="220" height="18" rx="4" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+    <circle cx="24" cy="199" r="2" fill="#1C1917"/>
+    <text x="30" y="202.5" font-family="'Fira Code', monospace" font-size="8.5" font-weight="600" fill="#78716C">● SYS: DETERMINISTIC SVG 1.1</text>
+    
+    <line x1="16" y1="214" x2="384" y2="214" stroke="#E7E5E4" stroke-width="1"/>
+  </g></g>
+<g class="gig-sec" role="region" aria-label="problem-solution" tabindex="0"><g id="sec-ps-mobile" class="font-sans">
+    <text x="16" y="250" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">PROBLEM ↓ SOLUTION</text>
+
+    <!-- Problem Box (Full width) -->
+    <g transform="translate(16, 260)">
+      <rect width="368" height="148" rx="10" fill="rgba(255,241,242,0.6)" stroke="rgba(244,63,94,0.25)" stroke-width="1" filter="url(#softShadowM)"/>
+      
+      <circle cx="24" cy="20" r="8" fill="rgba(244,63,94,0.15)"/>
+      <g transform="translate(19, 15) scale(0.45)" stroke="#F43F5E" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 8v4m0 4h.01M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0z"/>
+      </g>
+      
+      <text x="38" y="24" font-family="'Fira Code', monospace" font-size="9" font-weight="700" fill="#F43F5E" letter-spacing="0.8">PROBLEM</text>
+      
+      <text x="354" y="24" text-anchor="end" font-family="'Fira Code', monospace" font-size="9" font-weight="700" fill="#F43F5E">- Dropoff</text>
+      
+      <text x="16" y="46" font-size="13" font-weight="700" fill="#1C1917">Why</text>
+  <text x="16" y="66" font-size="12" font-weight="400" fill="#78716C">Good repositories deserve a good first</text><text x="16" y="84" font-size="12" font-weight="400" fill="#78716C">impression, but most of us have no time to</text><text x="16" y="102" font-size="12" font-weight="400" fill="#78716C">design one for every project.</text><text x="16" y="120" font-size="12" font-weight="400" fill="#78716C">GitInfoGraphics reads your README, finds</text><text x="16" y="138" font-size="12" font-weight="400" fill="#78716C">the problem, features, met…</text></g>
+    <g transform="translate(188, 409)">
+      <circle cx="12" cy="12" r="11" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <path d="M12 8v8m-3-3l3 3 3-3" stroke="#1C1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <g transform="translate(16, 434)">
+      <rect width="368" height="148" rx="10" fill="rgba(240,253,244,0.6)" stroke="rgba(16,185,129,0.25)" stroke-width="1" filter="url(#softShadowM)"/>
+      
+      <circle cx="24" cy="20" r="8" fill="rgba(16,185,129,0.15)"/>
+      <g transform="translate(19, 15) scale(0.45)" stroke="#10B981" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+      </g>
+      
+      <text x="38" y="24" font-family="'Fira Code', monospace" font-size="9" font-weight="700" fill="#10B981" letter-spacing="0.8">SOLUTION</text>
+      
+      <text x="354" y="24" text-anchor="end" font-family="'Fira Code', monospace" font-size="9" font-weight="700" fill="#10B981">+ Visuals</text>
+      
+      <text x="16" y="46" font-size="13" font-weight="700" fill="#1C1917">How it works</text>
+  <text x="16" y="66" font-size="12" font-weight="400" fill="#1C1917">A five-stage, rule-based pipeline (no</text><text x="16" y="84" font-size="12" font-weight="400" fill="#1C1917">model, no network): parse, classify</text><text x="16" y="102" font-size="12" font-weight="400" fill="#1C1917">sections, extract metrics and tech, build</text><text x="16" y="120" font-size="12" font-weight="400" fill="#1C1917">a spec, render SVG. See ARCHITECTURE.md</text><text x="16" y="138" font-size="12" font-weight="400" fill="#1C1917">for the details.</text></g></g></g>
+<g class="gig-sec" role="region" aria-label="Features" tabindex="0"><g id="sec-feats-mobile" class="font-sans">
+    <text x="16" y="614" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">CAPABILITIES</text>
+    <text x="384" y="614" text-anchor="end" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#1C1917">6 MODULES</text>
+  
+    <g transform="translate(16, 624)">
+      <rect width="368" height="89" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Deterministic</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">the same README always produces the</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">same bytes, so the graphic can live in</text><text x="50" y="74" font-size="11.5" font-weight="400" fill="#78716C">git and diffs stay meaningful.</text></g>
+    <g transform="translate(16, 723)">
+      <rect width="368" height="89" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16v16H4zM9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">No AI, no keys, no network</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">a rule-based pipeline parses,</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">classifies, extracts and lays out</text><text x="50" y="74" font-size="11.5" font-weight="400" fill="#78716C">everything locally.</text></g>
+    <g transform="translate(16, 822)">
+      <rect width="368" height="72" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Desktop and mobile layouts</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">880 px multi-column and 400 px</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">single-column, with 13 themes.</text></g>
+    <g transform="translate(16, 904)">
+      <rect width="368" height="72" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 4v6h-6M1 20v-6h6M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Four ways to run it</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">browser studio, command-line tool,</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">GitHub Action and npm packages.</text></g>
+    <g transform="translate(16, 986)">
+      <rect width="368" height="89" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Accessible output</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">titles, descriptions and ARIA roles in</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">every SVG, plus a built-in WCAG</text><text x="50" y="74" font-size="11.5" font-weight="400" fill="#78716C">contrast audit.</text></g>
+    <g transform="translate(16, 1085)">
+      <rect width="368" height="72" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Safe to inline</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">text is escaped and links are</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">restricted to http(s).</text></g></g></g>
+<g class="gig-sec" role="region" aria-label="Tech Stack" tabindex="0"><g id="sec-tech-mobile" class="font-sans">
+    <text x="16" y="1187" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">TECH STACK</text>
+    <text x="384" y="1187" text-anchor="end" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#78716C">ESM</text>
+  
+    <g transform="translate(16, 1197)">
+      <rect width="180" height="34" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="17" r="3" fill="#3178C6"/>
+      <text x="25" y="21" font-size="11.5" font-weight="600" fill="#1C1917">TypeScript</text>
+    </g>
+    <g transform="translate(204, 1197)">
+      <rect width="180" height="34" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="17" r="3" fill="#339933"/>
+      <text x="25" y="21" font-size="11.5" font-weight="600" fill="#1C1917">Node.js</text>
+    </g>
+    <g transform="translate(16, 1239)">
+      <rect width="180" height="34" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="17" r="3" fill="#61DAFB"/>
+      <text x="25" y="21" font-size="11.5" font-weight="600" fill="#1C1917">React</text>
+    </g>
+    <g transform="translate(204, 1239)">
+      <rect width="180" height="34" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="17" r="3" fill="#646CFF"/>
+      <text x="25" y="21" font-size="11.5" font-weight="600" fill="#1C1917">Vite</text>
+    </g>
+    <g transform="translate(16, 1281)">
+      <rect width="180" height="34" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="17" r="3" fill="#1C1917"/>
+      <text x="25" y="21" font-size="11.5" font-weight="600" fill="#1C1917">esbuild</text>
+    </g></g></g>
+<g class="gig-sec" role="region" aria-label="Quick start" tabindex="0"><g id="sec-steps-mobile" class="font-sans">
+    <text x="16" y="1345" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">QUICK START</text>
+    <text x="384" y="1345" text-anchor="end" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#78716C">CLI</text>
+  
+    <g transform="translate(16, 1355)">
+      <rect width="368" height="54" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="18" cy="27" r="11" fill="#F5F5F4" stroke="#1C1917" stroke-width="1.5"/>
+      <text x="18" y="30.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1917">1</text>
+      <text x="38" y="22" font-size="12.5" font-weight="700" fill="#1C1917">Open the studio or run npx gitinf…</text>
+    </g>
+    <g transform="translate(16, 1419)">
+      <rect width="368" height="54" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="18" cy="27" r="11" fill="#F5F5F4" stroke="#1C1917" stroke-width="1.5"/>
+      <text x="18" y="30.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1917">2</text>
+      <text x="38" y="22" font-size="12.5" font-weight="700" fill="#1C1917">Pick a theme and layout, then exp…</text>
+    </g>
+    <g transform="translate(16, 1483)">
+      <rect width="368" height="54" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="18" cy="27" r="11" fill="#F5F5F4" stroke="#1C1917" stroke-width="1.5"/>
+      <text x="18" y="30.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1917">3</text>
+      <text x="38" y="22" font-size="12.5" font-weight="700" fill="#1C1917">Embed the result in your README w…</text>
+    </g></g></g>
+<g class="gig-sec" role="region" aria-label="Pipeline in detail" tabindex="0"><g id="sec-cb-content-block-mobile" class="font-sans">
+    <text x="16" y="1567" font-size="10.5" font-weight="700" fill="#1C1917" letter-spacing="1.5">PIPELINE IN DETAIL</text>
+    <g transform="translate(16, 1577)">
+      <rect width="368" height="82" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+  <text x="16" y="24" font-size="12" font-weight="400" fill="#78716C">Pipeline diagram See ARCHITECTURE.md for</text><text x="16" y="42" font-size="12" font-weight="400" fill="#78716C">full algorithmic specifications and design</text><text x="16" y="60" font-size="12" font-weight="400" fill="#78716C">decisions.</text></g></g></g>
+<g class="gig-sec" role="region" aria-label="As a library" tabindex="0"><g id="sec-cl-mobile" class="font-sans">
+    <text x="16" y="1689" font-size="10.5" font-weight="700" fill="#1C1917" letter-spacing="1.5">AS A LIBRARY</text>
+  
+    <g transform="translate(16, 1699)">
+      <rect width="368" height="60" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="18" r="3" fill="#1C1917"/>
+      <text x="25" y="21" font-size="12" font-weight="700" fill="#1C1917">gitinfographics</text>
+    <text x="25" y="35" font-size="10.5" font-weight="400" fill="#78716C">CLI (SVG and PNG). Bundles the three</text><text x="25" y="49" font-size="10.5" font-weight="400" fill="#78716C">packages below, no runtime dependencies.</text></g>
+    <g transform="translate(16, 1767)">
+      <rect width="368" height="60" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="18" r="3" fill="#1C1917"/>
+      <text x="25" y="21" font-size="12" font-weight="700" fill="#1C1917">@gitinfographics/parser</text>
+    <text x="25" y="35" font-size="10.5" font-weight="400" fill="#78716C">Defensive Markdown parser and section</text><text x="25" y="49" font-size="10.5" font-weight="400" fill="#78716C">classifier.</text></g>
+    <g transform="translate(16, 1835)">
+      <rect width="368" height="60" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="18" r="3" fill="#1C1917"/>
+      <text x="25" y="21" font-size="12" font-weight="700" fill="#1C1917">@gitinfographics/analyzer</text>
+    <text x="25" y="35" font-size="10.5" font-weight="400" fill="#78716C">Metric and tech extraction, plugin</text><text x="25" y="49" font-size="10.5" font-weight="400" fill="#78716C">registry, infographic spec builder.</text></g>
+    <g transform="translate(16, 1903)">
+      <rect width="368" height="60" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="18" r="3" fill="#1C1917"/>
+      <text x="25" y="21" font-size="12" font-weight="700" fill="#1C1917">@gitinfographics/renderer</text>
+    <text x="25" y="35" font-size="10.5" font-weight="400" fill="#78716C">SVG renderer, themes, QR codes, WCAG</text><text x="25" y="49" font-size="10.5" font-weight="400" fill="#78716C">contrast audit.</text></g></g></g>
+<g id="sec-footer-mobile" class="font-sans">
+    <line x1="16" y1="1979" x2="384" y2="1979" stroke="#E7E5E4" stroke-width="1"/>
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <text x="200" y="2001" text-anchor="middle" font-size="10" font-weight="500" fill="#78716C">Generated with GitInfoGraphics</text>
+    </a>
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <text x="200" y="2017" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1C1917">github.com/benneberg/gitinfographics</text>
+    </a>
+  </g>
+</svg>
