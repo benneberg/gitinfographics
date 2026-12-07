@@ -6,7 +6,7 @@
 
 ## 📜 Completed Milestones
 
-All core roadmap milestones have been designed, built, benchmarked, and verified with 100% automated test coverage across both desktop and mobile platforms:
+All core roadmap milestones have been designed, built, benchmarked, and verified with automated tests across both desktop and mobile platforms:
 
 ### 1. Advanced Layout Options
 - [x] **Timeline Layout**: Specialized visual timeline renderer for changelogs, release histories, and roadmaps (`TimelineItem`, branch points, semantic node tags).
@@ -21,7 +21,7 @@ All core roadmap milestones have been designed, built, benchmarked, and verified
   - [x] `@gitinfographics/analyzer`: Heuristic classification, quantitative telemetry mining, tech profiler, and infographic layout specification builder.
   - [x] `@gitinfographics/renderer`: Zero-DOM Scandinavian minimalist SVG vector engine, dual-viewport reflow, themes, WCAG contrast auditor, and vector QR generator.
 - [x] **NPM Publishing Pipeline**: Automated release and workflow dispatch pipeline (`.github/workflows/publish.yml`) with build artifacts and dry-run pack validation.
-- [x] **Monorepo Architecture**: Transitioned to pnpm workspace architecture (`pnpm-workspace.yaml`, `packages/*`, monorepo build scripts, and local package resolution).
+- [x] **Monorepo Architecture**: Transitioned to an npm workspaces monorepo (`packages/*`, monorepo build scripts, and local package resolution).
 
 ### 3. Content Grounding & Verification
 - [x] **Source Traceability Matrix**: Deterministic traceability matrix linking infographic cards directly to source markdown line spans.
@@ -32,7 +32,7 @@ All core roadmap milestones have been designed, built, benchmarked, and verified
 ### 4. Collaboration & Custom Templates
 - [x] **Custom Template JSON Schema**: Formally validated JSON Schema (Draft-07) with runtime schema validation (`validateTemplate`), template import/export, and schema diagnostics.
 - [x] **Community Template Gallery**: Built-in curated community templates (Developer Showroom, DevOps Minimalist, Open Source Launchpad, SaaS Infrastructure, Mobile First Showcase) with 1-click apply, download, and custom template saving.
-- [x] **Real-Time Collaboration Sync**: Cross-tab and multi-user synchronized editing using `BroadcastChannel` with Last-Write-Wins (LWW) conflict-free state reconciliation, peer presence badges, and shareable room links.
+- [x] **Multi-Tab Sync**: Synchronized editing across tabs and windows of the same browser using `BroadcastChannel` with Last-Write-Wins (LWW) reconciliation and presence badges. (Syncing between different devices or users would need a server and is not implemented.)
 - [x] **Extensible Plugin System**: Pluggable telemetry extractors and section transformers (`PluginRegistry`) with built-in plugins for Docker image footprints, NPM download metrics, P99 benchmark latencies, and security audit scores.
 
 ### 5. Analytics & Monitoring
@@ -46,7 +46,7 @@ All core roadmap milestones have been designed, built, benchmarked, and verified
 - [x] **Deterministic SVG QR Code Engine**: Zero-network vector QR code generation with customizable error correction.
 - [x] **Accessibility (WCAG AA) & Contrast Simulator**: Full ARIA roles, contrast verification, and color vision deficiency simulation (Protanopia, Deuteranopia, Tritanopia, Achromatopsia).
 - [x] **Global Keyboard Shortcuts**: Power-user hotkey engine (`Ctrl+Enter`, `Ctrl+Shift+C`, `Ctrl+Shift+S`, `Ctrl+T`, `?`).
-- [x] **Full PWA & Offline Support**: Service worker, web manifest, and persistent local storage.
+- [x] **Installable Web App**: Web manifest and persistent local storage (projects stay in your browser). Offline caching via a service worker is not implemented yet.
 
 ---
 

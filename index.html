@@ -4,20 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <script>
-      // Automatically unregister any stale service workers and purge caches
-      if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations().then(function(regs) {
-          for (var i = 0; i < regs.length; i++) {
-            regs[i].unregister();
-          }
-        }).catch(function() {});
-        if ('caches' in window) {
-          caches.keys().then(function(keys) {
-            for (var j = 0; j < keys.length; j++) {
-              caches.delete(keys[j]);
-            }
-          }).catch(function() {});
-        }
+      // This app ships no service worker. Earlier builds may have registered one, so remove
+      // only registrations that belong to THIS app's scope. (Never touch other apps on the same
+      // origin, e.g. other GitHub Pages projects under benneberg.github.io, or any caches.)
+      if ('serviceWorker' in navigator) {
+        var scopePrefix = new URL('./', document.baseURI).href;
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) { if (r.scope === scopePrefix) r.unregister(); });
+        }).catch(function () {});
       }
     </script>
     <title>GitInfoGraphics - GitHub Repository Infographic Studio</title>
@@ -35,9 +29,6 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;900&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

@@ -1,0 +1,54 @@
+name: GitInfoGraphics
+description: Generate deterministic SVG infographics (desktop and mobile) from your README. No AI, no API key.
+author: benneberg
+branding:
+  icon: image
+  color: gray-dark
+
+inputs:
+  input:
+    description: Markdown file to read
+    default: README.md
+  output-dir:
+    description: Directory to write infographic-desktop.svg and infographic-mobile.svg into
+    default: docs
+  theme:
+    description: Theme name (scandi-minimal, nordic-birch, fjord-slate, copenhagen-mono, clean-light, midnight, bold-typography, github-dark, cyber-neon, daylight, ember, forest, scandinavian-light)
+    default: scandi-minimal
+  qr:
+    description: Include a QR code in the footer ('true' or 'false')
+    default: 'true'
+  version:
+    description: gitinfographics CLI version or range to run
+    default: '1'
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - name: Generate infographics
+      shell: bash
+      # Inputs go through env vars (never interpolated into the script) to avoid shell injection.
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        GI_INPUT: ${{ inputs.input }}
+        GI_OUTPUT_DIR: ${{ inputs.output-dir }}
+        GI_THEME: ${{ inputs.theme }}
+        GI_QR: ${{ inputs.qr }}
+        GI_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        mkdir -p "$GI_OUTPUT_DIR"
+        qr_flag=""
+        if [ "$GI_QR" = "false" ]; then qr_flag="--no-qr"; fi
+        for layout in desktop mobile; do
+          npx -y "gitinfographics@${GI_VERSION}" generate \
+            --input "$GI_INPUT" \
+            --theme "$GI_THEME" \
+            --layout "$layout" \
+            $qr_flag \
+            --output "$GI_OUTPUT_DIR/infographic-${layout}.svg"
+        done
