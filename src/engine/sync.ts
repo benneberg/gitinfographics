@@ -4,7 +4,7 @@
  * Includes CRDT Last-Write-Wins (LWW) state reconciliation and presence tracking.
  */
 
-import { VisualDensity } from './types';
+import { VisualDensity } from '@gitinfographics/renderer';
 
 export interface PeerPresence {
   id: string;

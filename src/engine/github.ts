@@ -1,4 +1,4 @@
-import { GitHubMeta } from './types';
+import { GitHubMeta } from '@gitinfographics/renderer';
 
 export function parseRepoUrl(input: string): { owner: string; repo: string } | null {
   if (!input) return null;

@@ -1,4 +1,4 @@
-import { GitHubMeta } from './types';
+import { GitHubMeta } from '@gitinfographics/renderer';
 
 export interface SampleReadme {
   id: string;

@@ -3,7 +3,7 @@
  * GitInfoGraphics Layout & Styling Template Specification
  */
 
-import { VisualDensity } from './types';
+import { VisualDensity } from '@gitinfographics/renderer';
 
 export interface CustomTemplateExtractor {
   name: string;
