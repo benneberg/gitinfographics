@@ -16,7 +16,7 @@ Part of the **[GitInfoGraphics](https://github.com/benneberg/gitinfographics)** 
 ```bash
 npm install @gitinfographics/parser
 # or
-pnpm add @gitinfographics/parser
+npm install @gitinfographics/parser
 ```
 
 ## Quick Start
