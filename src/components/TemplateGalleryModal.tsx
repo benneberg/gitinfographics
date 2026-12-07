@@ -19,9 +19,9 @@ import {
 } from 'lucide-react';
 import { CustomTemplate, TEMPLATE_JSON_SCHEMA } from '../engine/templateSchema';
 import { TemplateManager, COMMUNITY_TEMPLATES } from '../engine/templates';
-import { PluginRegistry, GitInfoGraphicsPlugin } from '../engine/plugins';
-import { THEMES } from '../engine/themes';
-import { VisualDensity } from '../engine/types';
+import { PluginRegistry, GitInfoGraphicsPlugin } from '@gitinfographics/analyzer';
+import { THEMES } from '@gitinfographics/renderer';
+import { VisualDensity } from '@gitinfographics/renderer';
 
 interface TemplateGalleryModalProps {
   isOpen: boolean;

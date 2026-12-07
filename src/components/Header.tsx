@@ -20,7 +20,7 @@ import {
   LayoutTemplate,
   Users
 } from 'lucide-react';
-import { THEMES } from '../engine/themes';
+import { THEMES } from '@gitinfographics/renderer';
 import { SAMPLE_READMES, SampleReadme } from '../engine/samples';
 
 interface HeaderProps {

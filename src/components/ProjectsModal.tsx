@@ -25,6 +25,7 @@ interface ProjectsModalProps {
   onCreateProject: (name: string) => void;
 }
 
+// NOTE: window.confirm/alert are blocked in sandboxed iframes, so dialogs are rendered in-app.
 export const ProjectsModal: React.FC<ProjectsModalProps> = ({
   isOpen,
   onClose,
@@ -33,6 +34,8 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
   onSelectProject,
   onCreateProject
 }) => {
+  const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string } | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [newProjectName, setNewProjectName] = useState('');
@@ -72,13 +75,17 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
 
   const handleDelete = (id: string, name: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (window.confirm(`Are you sure you want to delete project "${name}"?`)) {
-      storage.deleteProject(id);
-      refreshList();
-      if (selectedHistoryProject?.id === id) {
-        setSelectedHistoryProject(null);
-      }
+    setPendingDelete({ id, name });
+  };
+
+  const confirmDelete = () => {
+    if (!pendingDelete) return;
+    storage.deleteProject(pendingDelete.id);
+    refreshList();
+    if (selectedHistoryProject?.id === pendingDelete.id) {
+      setSelectedHistoryProject(null);
     }
+    setPendingDelete(null);
   };
 
   const handleExport = (id: string, name: string, e: React.MouseEvent) => {
@@ -107,7 +114,7 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
       onSelectProject(imported);
       onClose();
     } else {
-      alert('Invalid project JSON format');
+      setImportError('Invalid project JSON format.');
     }
   };
 
@@ -124,7 +131,7 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
           onSelectProject(imported);
           onClose();
         } else {
-          alert('Failed to parse project file');
+          setImportError('Could not read that project file. Is it a GitInfoGraphics project export?');
         }
       }
     };
@@ -138,6 +145,48 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
       aria-labelledby="projects-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-md animate-in fade-in duration-150"
     >
+      {pendingDelete && (
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="confirm-delete-title"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-stone-900/30"
+          onKeyDown={(e) => { if (e.key === 'Escape') setPendingDelete(null); }}
+        >
+          <div className="w-full max-w-sm bg-white border border-stone-200 rounded-2xl shadow-xl p-5">
+            <h3 id="confirm-delete-title" className="text-sm font-semibold text-stone-900">Delete project?</h3>
+            <p className="mt-1.5 text-xs text-stone-600">
+              “{pendingDelete.name}” and its history will be removed from this browser. This can’t be undone.
+            </p>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                autoFocus
+                onClick={() => setPendingDelete(null)}
+                className="px-3 py-1.5 text-xs font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-lg"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmDelete}
+                className="px-3 py-1.5 text-xs font-medium text-white bg-rose-600 hover:bg-rose-700 rounded-lg"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {importError && (
+        <div
+          role="alert"
+          className="fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-3 px-4 py-2.5 bg-white border border-rose-200 text-rose-700 text-xs font-medium rounded-xl shadow-lg"
+        >
+          <span>{importError}</span>
+          <button onClick={() => setImportError(null)} className="text-rose-400 hover:text-rose-700" aria-label="Dismiss">
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
       <div className="bg-white/95 backdrop-blur-xl border border-stone-200/90 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-stone-200/80 bg-stone-50/60">

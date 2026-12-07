@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { FileText, Upload, Wand2, Star, GitFork, AlertCircle, Award, Code2, Check } from 'lucide-react';
-import { ParsedDoc, GitHubMeta } from '../engine/types';
+import { ParsedDoc, GitHubMeta } from '@gitinfographics/renderer';
 
 interface MarkdownEditorProps {
   markdown: string;

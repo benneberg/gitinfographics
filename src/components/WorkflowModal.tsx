@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Copy, Check, Terminal, FileCode, ArrowRight, ShieldCheck } from 'lucide-react';
-import { GITHUB_ACTION_YAML, STANDALONE_NODE_SCRIPT } from '../engine/workflowTemplate';
+import { GITHUB_ACTION_YAML, NPX_WORKFLOW_YAML } from '../engine/workflowTemplate';
 
 interface WorkflowModalProps {
   isOpen: boolean;
@@ -10,7 +10,7 @@ interface WorkflowModalProps {
 export const WorkflowModal: React.FC<WorkflowModalProps> = ({ isOpen, onClose }) => {
   const [copiedYaml, setCopiedYaml] = useState(false);
   const [copiedScript, setCopiedScript] = useState(false);
-  const [activeTab, setActiveTab] = useState<'yaml' | 'script'>('yaml');
+  const [activeTab, setActiveTab] = useState<'yaml' | 'npx'>('yaml');
 
   if (!isOpen) return null;
 
@@ -21,7 +21,7 @@ export const WorkflowModal: React.FC<WorkflowModalProps> = ({ isOpen, onClose })
   };
 
   const copyScript = () => {
-    navigator.clipboard.writeText(STANDALONE_NODE_SCRIPT);
+    navigator.clipboard.writeText(NPX_WORKFLOW_YAML);
     setCopiedScript(true);
     setTimeout(() => setCopiedScript(false), 2000);
   };
@@ -64,7 +64,7 @@ export const WorkflowModal: React.FC<WorkflowModalProps> = ({ isOpen, onClose })
             <span className="w-5 h-5 rounded-full bg-stone-900 text-white font-mono font-bold flex items-center justify-center text-[10px]">
               2
             </span>
-            <span>Save <code className="font-mono bg-white px-1.5 py-0.5 border border-stone-200 rounded">scripts/generate-infographic.mjs</code></span>
+            <span>Embed <code className="font-mono bg-white px-1.5 py-0.5 border border-stone-200 rounded">docs/infographic-*.svg</code></span>
           </div>
           <ArrowRight className="w-3.5 h-3.5 text-stone-400 hidden sm:block" />
           <div className="flex items-center gap-2">
@@ -84,17 +84,17 @@ export const WorkflowModal: React.FC<WorkflowModalProps> = ({ isOpen, onClose })
                   : 'border-transparent text-stone-500 hover:text-stone-800'
               }`}
             >
-              1. Workflow YAML
+              Recommended: GitHub Action
             </button>
             <button
-              onClick={() => setActiveTab('script')}
+              onClick={() => setActiveTab('npx')}
               className={`pb-2.5 text-xs font-medium border-b-2 transition-colors ${
-                activeTab === 'script'
+                activeTab === 'npx'
                   ? 'border-stone-900 text-stone-900 font-semibold'
                   : 'border-transparent text-stone-500 hover:text-stone-800'
               }`}
             >
-              2. Generator Script (Node.js)
+              Alternative: npx
             </button>
           </div>
 
@@ -110,7 +110,7 @@ export const WorkflowModal: React.FC<WorkflowModalProps> = ({ isOpen, onClose })
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5" />
-                <span>Copy {activeTab === 'yaml' ? 'YAML' : 'Script'}</span>
+                <span>Copy YAML</span>
               </>
             )}
           </button>
@@ -119,7 +119,7 @@ export const WorkflowModal: React.FC<WorkflowModalProps> = ({ isOpen, onClose })
         {/* Code Content */}
         <div className="flex-1 overflow-auto p-5 bg-[#FAFAF9] font-mono text-xs text-stone-800">
           <pre className="whitespace-pre overflow-x-auto leading-relaxed selection:bg-stone-200">
-            {activeTab === 'yaml' ? GITHUB_ACTION_YAML : STANDALONE_NODE_SCRIPT}
+            {activeTab === 'yaml' ? GITHUB_ACTION_YAML : NPX_WORKFLOW_YAML}
           </pre>
         </div>
 

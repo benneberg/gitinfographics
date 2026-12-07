@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { X, ShieldCheck, AlertTriangle, CheckCircle2, Eye, Palette } from 'lucide-react';
-import { ThemeConfig } from '../engine/types';
-import { auditThemeContrast, ColorBlindnessType } from '../engine/contrast';
+import { ThemeConfig } from '@gitinfographics/renderer';
+import { auditThemeContrast, ColorBlindnessType } from '@gitinfographics/renderer';
 
 interface ContrastModalProps {
   isOpen: boolean;

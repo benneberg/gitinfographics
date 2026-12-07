@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sparkles, AlignLeft, Layers, Check } from 'lucide-react';
-import { VisualDensity, DENSITY_CONFIG } from '../engine/types';
+import { VisualDensity, DENSITY_CONFIG } from '@gitinfographics/renderer';
 import { triggerHaptic } from '../ui/haptics';
 
 interface DensitySelectorProps {

@@ -21,7 +21,7 @@ import {
   Play,
   Minimize2
 } from 'lucide-react';
-import { InfographicSpec, VariantMap, LogoConfig, VisualDensity } from '../engine/types';
+import { InfographicSpec, VariantMap, LogoConfig, VisualDensity } from '@gitinfographics/renderer';
 import { DensitySelector } from './DensitySelector';
 
 interface SectionControlsProps {

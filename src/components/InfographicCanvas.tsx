@@ -25,8 +25,8 @@ import {
   Code2,
   Image as ImageIcon
 } from 'lucide-react';
-import { InfographicSpec } from '../engine/types';
-import { ColorBlindnessType, COLOR_BLINDNESS_MATRICES } from '../engine/contrast';
+import { InfographicSpec } from '@gitinfographics/renderer';
+import { ColorBlindnessType, COLOR_BLINDNESS_MATRICES } from '@gitinfographics/renderer';
 import { triggerHaptic } from '../ui/haptics';
 
 interface InfographicCanvasProps {

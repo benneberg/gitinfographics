@@ -16,7 +16,7 @@ import {
   CheckCircle2,
   ArrowRight
 } from 'lucide-react';
-import { InfographicSpec, SpecSection, SmartRecommendation, VisualDensity, VariantMap } from '../engine/types';
+import { InfographicSpec, SpecSection, SmartRecommendation, VisualDensity, VariantMap } from '@gitinfographics/renderer';
 
 interface GroundingModalProps {
   isOpen: boolean;
