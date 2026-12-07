@@ -18,4 +18,7 @@ for (const pkg of packages) {
   });
 }
 
+console.log('\n--- Building cli ---');
+execSync(`node "${path.join(__dirname, 'build-cli.mjs')}"`, { cwd: rootDir, stdio: 'inherit' });
+
 console.log('\n=== All standalone packages built successfully ===');

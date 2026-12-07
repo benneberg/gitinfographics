@@ -7,15 +7,18 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-const packages = ['parser', 'analyzer', 'renderer'];
+const packages = ['parser', 'analyzer', 'renderer', 'cli'];
 
 console.log('=== Verifying GitInfoGraphics standalone packages for NPM Publishing ===\n');
 
 let failed = false;
+const isCliName = (p) => (p === 'cli' ? 'gitinfographics (cli)' : `@gitinfographics/${p}`);
 
 for (const pkg of packages) {
+  const failedBefore = failed;
   const pkgDir = path.join(rootDir, 'packages', pkg);
-  console.log(`[verify] Checking @gitinfographics/${pkg}...`);
+  const label = isCliName(pkg);
+  console.log(`[verify] Checking ${label}...`);
 
   // 1. Check package.json
   const pkgJsonPath = path.join(pkgDir, 'package.json');
@@ -26,7 +29,10 @@ for (const pkg of packages) {
   }
 
   const pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8'));
-  const requiredFields = ['name', 'version', 'description', 'main', 'module', 'types', 'exports', 'files', 'license'];
+  const isCli = pkg === 'cli';
+  const requiredFields = isCli
+    ? ['name', 'version', 'description', 'bin', 'files', 'license']
+    : ['name', 'version', 'description', 'main', 'module', 'types', 'exports', 'files', 'license'];
   for (const field of requiredFields) {
     if (!pkgJson[field]) {
       console.error(`  FAIL: Missing required field "${field}" in package.json`);
@@ -35,7 +41,7 @@ for (const pkg of packages) {
   }
 
   // 2. Check built files
-  const distFiles = ['index.js', 'index.cjs', 'index.d.ts'];
+  const distFiles = isCli ? ['bin.js'] : ['index.js', 'index.cjs', 'index.d.ts'];
   for (const f of distFiles) {
     const filePath = path.join(pkgDir, 'dist', f);
     if (!fs.existsSync(filePath)) {
@@ -70,7 +76,8 @@ for (const pkg of packages) {
     failed = true;
   }
 
-  console.log(`  [OK] @gitinfographics/${pkg} is publish-ready!\n`);
+  if (failed === failedBefore) console.log(`  [OK] ${label} is publish-ready!\n`);
+  else console.error(`  [FAIL] ${label} is NOT publish-ready\n`);
 }
 
 if (failed) {

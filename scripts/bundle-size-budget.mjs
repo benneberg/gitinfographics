@@ -40,7 +40,9 @@ function getDirSizes(dirPath) {
   for (const file of files) {
     const fullPath = path.join(dirPath, file);
     const stat = fs.statSync(fullPath);
-    if (stat.isFile() && !file.endsWith('.map') && !file.endsWith('.d.ts')) {
+    // Fonts are lazy-loaded, separately cached assets (the browser fetches one woff2 per weight),
+    // so they are excluded from the JS/CSS budget.
+    if (stat.isFile() && !/\.(map|woff2?|ttf|otf)$/.test(file) && !file.endsWith('.d.ts')) {
       fileCount++;
       const content = fs.readFileSync(fullPath);
       rawBytes += content.length;
