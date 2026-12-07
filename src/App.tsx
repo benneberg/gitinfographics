@@ -14,8 +14,8 @@ import {
   VisualDensity,
   SmartRecommendation
 } from './engine';
-import { getTheme, THEMES } from './engine/themes';
-import { ColorBlindnessType } from './engine/contrast';
+import { getTheme, THEMES } from '@gitinfographics/renderer';
+import { ColorBlindnessType } from '@gitinfographics/renderer';
 import { ProjectStorage, Project } from './storage/ProjectStorage';
 import { KeyboardShortcuts } from './ui/KeyboardShortcuts';
 import { triggerHaptic } from './ui/haptics';
