@@ -24,6 +24,26 @@ export function esc(s: string | number | null | undefined): string {
     .replace(/'/g, '&apos;');
 }
 
+/**
+ * Returns a normalized http(s) URL, or '' for anything else (javascript:, data:, relative, garbage).
+ * Every URL that ends up in an href must pass through this: SVG output is inlined into the studio
+ * with innerHTML, and URLs can come from imported projects or share links.
+ */
+export function safeHttpUrl(u: unknown): string {
+  if (typeof u !== 'string') return '';
+  try {
+    const parsed = new URL(u.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '';
+  } catch {
+    return '';
+  }
+}
+
+/** Only embedded raster/SVG image data URLs are allowed as logos (no remote fetches, no script URLs). */
+export function safeImageDataUrl(u: unknown): string {
+  return typeof u === 'string' && /^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/i.test(u.trim()) ? u.trim() : '';
+}
+
 export function wrapT(text: string, maxChars: number): string[] {
   if (!text) return [];
   const words = text.trim().split(/\s+/);
@@ -382,7 +402,7 @@ export function rHero(spec: InfographicSpec, t: ThemeConfig, y: number, options?
   // Custom Logo / Image rendering
   const logo = options?.logo || spec.logo;
   let logoSvg = '';
-  if (logo && logo.dataUrl) {
+  if (logo && safeImageDataUrl(logo.dataUrl)) {
     const lSize = logo.size || 48;
     let lx = PAD + CW - lSize;
     let ly = y;
@@ -393,7 +413,7 @@ export function rHero(spec: InfographicSpec, t: ThemeConfig, y: number, options?
       lx = PAD + CW / 2 - lSize / 2;
       ly = y;
     }
-    logoSvg = `<image href="${esc(logo.dataUrl)}" x="${lx}" y="${ly}" width="${lSize}" height="${lSize}" preserveAspectRatio="xMidYMid meet" />`;
+    logoSvg = `<image href="${esc(safeImageDataUrl(logo.dataUrl))}" x="${lx}" y="${ly}" width="${lSize}" height="${lSize}" preserveAspectRatio="xMidYMid meet" />`;
   }
 
   let svg = `<g id="sec-hero" class="font-sans">
@@ -1054,7 +1074,7 @@ export function rCallout(
 export function rFoot(t: ThemeConfig, y: number, options?: RenderOptions, spec?: InfographicSpec): RenderResult {
   const density = options?.density || 'dense';
   const densityConfig = DENSITY_CONFIG[density] || DENSITY_CONFIG.dense;
-  const repoUrl = options?.qrUrl || spec?.meta?.url || (spec?.meta?.owner && spec?.meta?.repo ? `https://github.com/${spec.meta.owner}/${spec.meta.repo}` : '');
+  const repoUrl = safeHttpUrl(options?.qrUrl) || safeHttpUrl(spec?.meta?.url) || (spec?.meta?.owner && spec?.meta?.repo ? safeHttpUrl(`https://github.com/${encodeURIComponent(String(spec.meta.owner))}/${encodeURIComponent(String(spec.meta.repo))}`) : '');
   const showQR = options?.showQR && repoUrl;
 
   const gitInfoGraphicsUrl = 'https://github.com/benneberg/gitinfographics';
@@ -1093,7 +1113,7 @@ export function rFoot(t: ThemeConfig, y: number, options?: RenderOptions, spec?:
     const pillW = 280;
     const pillX = PAD + CW - pillW;
     svg += `
-    <a href="${targetRepoUrl}" xlink:href="${targetRepoUrl}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+    <a href="${esc(targetRepoUrl)}" xlink:href="${esc(targetRepoUrl)}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
       <g transform="translate(${pillX}, ${y + 16})">
         <rect width="${pillW}" height="30" rx="15" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1" filter="url(#softShadow)"/>
         <g transform="translate(14, 7) scale(0.68)" fill="${t.text}">
@@ -1107,7 +1127,7 @@ export function rFoot(t: ThemeConfig, y: number, options?: RenderOptions, spec?:
     </a>
     `;
   } else {
-    svg += `<a href="${targetRepoUrl}" xlink:href="${targetRepoUrl}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;"><text x="${PAD + CW}" y="${y + 32}" text-anchor="end" font-size="11" font-weight="600" fill="${t.accent}">${esc(displayUrl)}</text></a>`;
+    svg += `<a href="${esc(targetRepoUrl)}" xlink:href="${esc(targetRepoUrl)}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;"><text x="${PAD + CW}" y="${y + 32}" text-anchor="end" font-size="11" font-weight="600" fill="${t.accent}">${esc(displayUrl)}</text></a>`;
   }
 
   svg += `</g>`;
@@ -1136,7 +1156,7 @@ export function rHeroMobile(spec: InfographicSpec, t: ThemeConfig, y: number, op
   // Custom Logo / Image rendering for mobile
   const logo = options?.logo || spec.logo;
   let logoSvg = '';
-  if (logo && logo.dataUrl) {
+  if (logo && safeImageDataUrl(logo.dataUrl)) {
     const lSize = Math.min(logo.size || 36, 44);
     let lx = MOBILE_PAD + MOBILE_CW - lSize;
     if (logo.position === 'top-left') {
@@ -1145,7 +1165,7 @@ export function rHeroMobile(spec: InfographicSpec, t: ThemeConfig, y: number, op
       lx = MOBILE_PAD + MOBILE_CW / 2 - lSize / 2;
     }
     const ly = y;
-    logoSvg = `<image href="${esc(logo.dataUrl)}" x="${lx}" y="${ly}" width="${lSize}" height="${lSize}" preserveAspectRatio="xMidYMid meet" />`;
+    logoSvg = `<image href="${esc(safeImageDataUrl(logo.dataUrl))}" x="${lx}" y="${ly}" width="${lSize}" height="${lSize}" preserveAspectRatio="xMidYMid meet" />`;
   }
 
   let svg = `<g id="sec-hero-mobile" class="font-sans">
@@ -1717,7 +1737,7 @@ export function rCalloutMobile(
 }
 
 export function rFootMobile(t: ThemeConfig, y: number, options?: RenderOptions, spec?: InfographicSpec): RenderResult {
-  const repoUrl = options?.qrUrl || spec?.meta?.url || (spec?.meta?.owner && spec?.meta?.repo ? `https://github.com/${spec.meta.owner}/${spec.meta.repo}` : '');
+  const repoUrl = safeHttpUrl(options?.qrUrl) || safeHttpUrl(spec?.meta?.url) || (spec?.meta?.owner && spec?.meta?.repo ? safeHttpUrl(`https://github.com/${encodeURIComponent(String(spec.meta.owner))}/${encodeURIComponent(String(spec.meta.repo))}`) : '');
   const showQR = options?.showQR && repoUrl;
   const midX = MOBILE_PAD + MOBILE_CW / 2;
   const gitInfoGraphicsUrl = 'https://github.com/benneberg/gitinfographics';
@@ -1735,7 +1755,7 @@ export function rFootMobile(t: ThemeConfig, y: number, options?: RenderOptions, 
     <a href="${gitInfoGraphicsUrl}" xlink:href="${gitInfoGraphicsUrl}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
       <text x="${midX}" y="${y + 78}" text-anchor="middle" font-size="10" font-weight="500" fill="${t.textMuted}">Generated with GitInfoGraphics</text>
     </a>
-    <a href="${repoUrl}" xlink:href="${repoUrl}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+    <a href="${esc(repoUrl)}" xlink:href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
       <text x="${midX}" y="${y + 96}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${t.accent}">${esc(repoUrl.replace(/^https?:\/\//, ''))}</text>
     </a>
   </g>`;
@@ -1750,7 +1770,7 @@ export function rFootMobile(t: ThemeConfig, y: number, options?: RenderOptions, 
     <a href="${gitInfoGraphicsUrl}" xlink:href="${gitInfoGraphicsUrl}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
       <text x="${midX}" y="${y + 22}" text-anchor="middle" font-size="10" font-weight="500" fill="${t.textMuted}">Generated with GitInfoGraphics</text>
     </a>
-    <a href="${targetRepoUrl}" xlink:href="${targetRepoUrl}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+    <a href="${esc(targetRepoUrl)}" xlink:href="${esc(targetRepoUrl)}" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
       <text x="${midX}" y="${y + 38}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${t.accent}">${esc(displayUrl)}</text>
     </a>
   </g>`;
