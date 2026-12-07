@@ -18,7 +18,7 @@ Part of the **[GitInfoGraphics](https://github.com/benneberg/gitinfographics)** 
 ```bash
 npm install @gitinfographics/renderer @gitinfographics/analyzer @gitinfographics/parser
 # or
-pnpm add @gitinfographics/renderer @gitinfographics/analyzer @gitinfographics/parser
+npm install @gitinfographics/renderer @gitinfographics/analyzer @gitinfographics/parser
 ```
 
 ## Quick Start
