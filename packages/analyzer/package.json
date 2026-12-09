@@ -1,6 +1,6 @@
 {
   "name": "@gitinfographics/analyzer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Heuristic classifier, metric miner, and infographic specification builder for developer documentation.",
   "type": "module",
   "main": "./dist/index.cjs",
