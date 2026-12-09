@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="svg-desktop-title" aria-describedby="svg-desktop-desc" viewBox="0 0 880 428" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="" style="max-width: 100%; height: auto; display: block; background-color:#FAFAF9; border-radius: 16px;">
+  <title id="svg-desktop-title">Untitled Project - Infographic</title>
+  <desc id="svg-desktop-desc">Project: Untitled Project. Key metrics: Uptime 99.99, Latency 4.2, Throughput 10,000, P99 Latency 4.2ms.</desc>
+  
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Fira+Code:wght@400;500;600&amp;display=swap');
+      .font-sans { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Fira Code', monospace; }
+      
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes gigFadeIn {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+        .gig-animated .gig-hero {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec:nth-of-type(1) { animation-delay: 0.03s; }
+        .gig-animated .gig-sec:nth-of-type(2) { animation-delay: 0.06s; }
+        .gig-animated .gig-sec:nth-of-type(3) { animation-delay: 0.09s; }
+        .gig-animated .gig-sec:nth-of-type(4) { animation-delay: 0.12s; }
+        .gig-animated .gig-sec:nth-of-type(5) { animation-delay: 0.15s; }
+        .gig-animated .gig-sec:nth-of-type(6) { animation-delay: 0.18s; }
+        .gig-animated .gig-sec:nth-of-type(n+7) { animation-delay: 0.21s; }
+      }
+      .gig-interactive {
+        transition: opacity 0.2s ease;
+        cursor: default;
+      }
+      .gig-interactive:hover {
+        opacity: 0.92;
+      }
+      .gig-sec {
+        outline: none;
+        cursor: default;
+      }
+      .gig-sec:focus-visible, .gig-sec:focus {
+        outline: 2px solid #1C1917;
+        outline-offset: 4px;
+      }
+      @media print {
+        svg { background-color: #FFFFFF !important; }
+        .gig-interactive:hover { opacity: 1 !important; }
+      }
+  
+    </style>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1C1917" />
+      <stop offset="100%" stop-color="#44403C" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
+    </linearGradient>
+    <filter id="softShadow" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000000" flood-opacity="0.04" />
+    </filter>
+    <clipPath id="cardClip">
+      <rect rx="12" ry="12" width="800" height="500" />
+    </clipPath>
+    
+    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#000000" opacity="0.035"/>
+    </pattern>
+    
+  </defs>
+  <!-- Background rect with clean hairline border -->
+  <rect width="880" height="428" rx="16" fill="#FAFAF9"/>
+  <rect width="880" height="428" rx="16" fill="url(#dotGrid)"/>
+  <rect width="878" height="426" x="1" y="1" rx="15" fill="none" stroke="#E7E5E4" stroke-width="1"/>
+  <g class="gig-hero"><g id="sec-hero" class="font-sans">
+    
+  
+    <g class="gig-badge-anim gig-interactive">
+      <rect x="40" y="40" width="800" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="54" cy="54" r="3" fill="#3B82F6"/>
+      <text x="64" y="58" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">&gt;_ GITINFOGRAPHICS</text>
+      <circle cx="720" cy="54" r="3.5" fill="#10B981"/>
+      <text x="732" y="58" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#1C1917" letter-spacing="1">DETERMINISTIC</text>
+    </g>
+    <text x="40" y="98" font-size="28" font-weight="800" fill="#1C1917" letter-spacing="-0.5">Untitled Project</text>
+    <line x1="40" y1="134" x2="840" y2="134" stroke="#E7E5E4" stroke-width="1"/>
+  </g></g>
+<g class="gig-sec" role="region" aria-label="stats" tabindex="0"><g id="sec-stats" class="font-sans">
+    <text x="40" y="184" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">ENGINE PERFORMANCE</text>
+    <text x="840" y="184" text-anchor="end" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#10B981" letter-spacing="1.5">100% DETERMINISTIC</text>
+  
+    <g class="gig-card-anim gig-interactive" transform="translate(40, 194)">
+      <rect width="189.5" height="108" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+      
+      <!-- Top row: Label & Semantic Icon -->
+      <text x="18" y="24" font-size="12" font-weight="600" fill="#78716C" letter-spacing="0.3">Uptime</text>
+      
+      <g transform="translate(157.5, 12) scale(0.65)" stroke="#F59E0B" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </g>
+      
+
+      <!-- Value -->
+      <text x="18" y="58" font-size="26" font-weight="800" fill="#1C1917">99.99</text>
+    
+      <!-- Progress underline bar -->
+      <rect x="18" y="70" width="153.5" height="3" rx="1.5" fill="#E2E8F0"/>
+      <rect x="18" y="70" width="99.775" height="3" rx="1.5" fill="#F59E0B"/>
+      <!-- Context subtitle -->
+      <text x="18" y="92" font-size="10.5" font-weight="500" fill="#78716C">Sub-frame render</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(243.5, 194)">
+      <rect width="189.5" height="108" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+      
+      <!-- Top row: Label & Semantic Icon -->
+      <text x="18" y="24" font-size="12" font-weight="600" fill="#78716C" letter-spacing="0.3">Latency</text>
+      
+      <g transform="translate(157.5, 12) scale(0.65)" stroke="#3B82F6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </g>
+      
+
+      <!-- Value -->
+      <text x="18" y="58" font-size="26" font-weight="800" fill="#1C1917">4.2</text>
+    
+      <!-- Progress underline bar -->
+      <rect x="18" y="70" width="153.5" height="3" rx="1.5" fill="#E2E8F0"/>
+      <rect x="18" y="70" width="122.80000000000001" height="3" rx="1.5" fill="#3B82F6"/>
+      <!-- Context subtitle -->
+      <text x="18" y="92" font-size="10.5" font-weight="500" fill="#78716C">Visitor retention</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(447, 194)">
+      <rect width="189.5" height="108" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+      
+      <!-- Top row: Label & Semantic Icon -->
+      <text x="18" y="24" font-size="12" font-weight="600" fill="#78716C" letter-spacing="0.3">Throughput</text>
+      
+      <g transform="translate(157.5, 12) scale(0.65)" stroke="#10B981" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </g>
+      
+
+      <!-- Value -->
+      <text x="18" y="58" font-size="26" font-weight="800" fill="#1C1917">10,000</text>
+    
+      <!-- Progress underline bar -->
+      <rect x="18" y="70" width="153.5" height="3" rx="1.5" fill="#E2E8F0"/>
+      <rect x="18" y="70" width="150.43" height="3" rx="1.5" fill="#10B981"/>
+      <!-- Context subtitle -->
+      <text x="18" y="92" font-size="10.5" font-weight="500" fill="#78716C">Coverage audit pass</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(650.5, 194)">
+      <rect width="189.5" height="108" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+      
+      <!-- Top row: Label & Semantic Icon -->
+      <text x="18" y="24" font-size="12" font-weight="600" fill="#78716C" letter-spacing="0.3">P99 Latency</text>
+      
+      <g transform="translate(157.5, 12) scale(0.65)" stroke="#8B5CF6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </g>
+      
+
+      <!-- Value -->
+      <text x="18" y="58" font-size="26" font-weight="800" fill="#1C1917">4.2ms</text>
+    
+      <!-- Progress underline bar -->
+      <rect x="18" y="70" width="153.5" height="3" rx="1.5" fill="#E2E8F0"/>
+      <rect x="18" y="70" width="130.475" height="3" rx="1.5" fill="#8B5CF6"/>
+      <!-- Context subtitle -->
+      <text x="18" y="92" font-size="10.5" font-weight="500" fill="#78716C">Production ready</text>
+      </g></g></g>
+<g id="sec-footer" class="font-sans">
+    <line x1="40" y1="332" x2="840" y2="332" stroke="#E7E5E4" stroke-width="1"/>
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <text x="40" y="364" font-size="11" font-weight="500" fill="#78716C">Generated with GitInfoGraphics</text>
+    </a>
+  
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <g transform="translate(560, 348)">
+        <rect width="280" height="30" rx="15" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+        <g transform="translate(14, 7) scale(0.68)" fill="#1C1917">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+        </g>
+        <text x="140" y="19" text-anchor="middle" font-family="'Fira Code', monospace" font-size="10.5" font-weight="600" fill="#1C1917">github.com/benneberg/gitinf…</text>
+        <g transform="translate(256, 8) scale(0.6)" fill="#F59E0B">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </g>
+      </g>
+    </a>
+    </g>
+</svg>

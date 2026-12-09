@@ -13,6 +13,8 @@ concurrency:
 
 jobs:
   benchmark:
+    # Timing SLAs on shared CI runners are noisy: report, but do not block merges.
+    continue-on-error: true
     name: Run Engine Performance Benchmarks
     runs-on: ubuntu-latest
 

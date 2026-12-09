@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.2
+
+### Fixed
+- TypeScript declarations are now bundled into one file per package, with separate `index.d.ts` (ESM) and `index.d.cts` (CJS) entries. Previously, projects using `moduleResolution: node16` or `nodenext` could not resolve the types (named imports failed or silently became `any`).
+- Generated infographics no longer show a hard-coded "v3.2" in the header.
+
+### Added
+- The smoke test now type-checks the installed packages under nodenext (ESM and CJS) and bundler resolution.
+- A test guards against dates or version labels creeping into generated output (output must stay deterministic).
+
+### Changed
+- `publish.yml`: one publish at a time and never cancelled mid-run.
+
+## 1.0.1
+
+Release used to validate trusted publishing (OIDC) for all four packages. No functional changes.
+
 ## 1.0.0
 
 First public release of the CLI, the three engine packages and the GitHub Action.

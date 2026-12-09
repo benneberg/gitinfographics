@@ -1,0 +1,34 @@
+name: Bad output on my README
+description: The infographic looks wrong, empty or broken for your README.
+labels: [bad-output]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Real-world READMEs are the best test data. If the README is public, a link is enough.
+  - type: input
+    id: readme
+    attributes:
+      label: Link to the README (or repo)
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you run it?
+      options: [Web studio, CLI, GitHub Action, npm packages]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong?
+      description: Attach the generated SVG or a screenshot if you can.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / theme / layout
+      placeholder: "gitinfographics 1.0.0, scandi-minimal, desktop"

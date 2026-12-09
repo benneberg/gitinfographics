@@ -6,14 +6,21 @@ on:
   pull_request:
     branches: [main, master]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate-and-build:
-    name: Lint, Test & Build
+    name: Node ${{ matrix.node }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
 
     steps:
       - name: Checkout repository
@@ -22,17 +29,27 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node }}
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Type Check & Lint
+      - name: Type check
         run: npm run lint
 
-      - name: Run Unit Tests
-        run: npm run test
+      - name: Unit, golden & security tests
+        run: npm test
 
-      - name: Build Production Assets
+      - name: Build studio
         run: npm run build
+
+      - name: Build packages and CLI
+        run: npm run build:packages
+
+      - name: Verify package contents
+        run: npm run verify:packages
+
+      # Installs the packed tarballs into an empty folder (what npm users get) and runs ESM, CJS and the CLI.
+      - name: Consumer smoke test
+        run: npm run smoke

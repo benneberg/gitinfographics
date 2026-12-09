@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,6 +11,8 @@ permissions:
 
 jobs:
   ccc:
+    # Showcase workflow that depends on an external tool: never block releases or contributor PRs.
+    continue-on-error: true
     name: Generate and validate repository context
     runs-on: ubuntu-latest
 

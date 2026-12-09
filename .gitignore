@@ -6,3 +6,10 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# generated / local artifacts
+.tmp-cli-test/
+*.tgz
+*.d.ts.map
+packages/*/src/*.d.ts
+.vite/

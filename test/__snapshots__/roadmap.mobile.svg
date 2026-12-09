@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="svg-mobile-title" aria-describedby="svg-mobile-desc" viewBox="0 0 400 1673" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="" style="max-width: 100%; height: auto; display: block; background-color:#FAFAF9; border-radius: 16px;">
+  <title id="svg-mobile-title">GitInfoGraphics — Development Roadmap &amp; Milestones - Mobile Infographic</title>
+  <desc id="svg-mobile-desc">Project: GitInfoGraphics — Development Roadmap &amp; Milestones. Overview: Deterministic rule-based engine for generating Scandinavian minimalist SVG infographics. Features: Timeline Layout: Specialized visual timeline renderer for changelogs, release histories, and roadmaps (TimelineItem, branch points, semantic node tags).; Comparison Table: Side-by-side comparative feature matrix with structured headers and positive/negative indicators.; Callout &amp; Highlight Cards: Stylized blockquote cards for testimonials, quotes, and primary value propositions.; Grid Matrix Layout: Expandable 4-column grid layout for dense feature lists with responsive card sizing.; Smart Layout Auto-Detection: Heuristic detector choosing the ideal visual layout based on repository characteristics and confidence scoring (detectSmartLayout).. Steps: Step 1 Standalone Engine Packages: ; Step 2 @gitinfographics/parser: Zero-DOM markdown tokenization, table/code block extraction, badge mining, and smart truncation.; Step 3 @gitinfographics/analyzer: Heuristic classification, quantitative telemetry mining, tech profiler, and infographic layout specification builder.; Step 4 @gitinfographics/renderer: Zero-DOM Scandinavian minimalist SVG vector engine, dual-viewport reflow, themes, WCAG contrast auditor, and vector QR generator.; Step 5 NPM Publishing Pipeline: Automated release and workflow dispatch pipeline (.github/workflows/publish.yml) with build artifacts and dry-run pack validation.. Analytics &amp; Monitoring: Performance Benchmarking Suite Automated SLA benchmarking (scripts/benchmark.mjs, npm run benchmark) verifying parser, analyzer, and renderer throughput against strict sub-millisecond and sub-10ms targets.; Bundle Size Budget Enforcement Automated size budget tracking (scripts/bundle-size-budget.mjs, npm run size-budget) ensuring zero bloat across core packages and web bundles.; CI Workflows GitHub Actions workflows (.github/workflows/perf-benchmark.yml, .github/workflows/size-budget.yml) enforcing performance and size thresholds on every pull request.. 📜 Completed Milestones: All core roadmap milestones have been designed, built, benchmarked, and verified with 100% automated test coverage across both desktop and mobile platforms: .</desc>
+  
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Fira+Code:wght@400;500;600&amp;display=swap');
+      .font-sans { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Fira Code', monospace; }
+      
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes gigFadeIn {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+        .gig-animated .gig-hero {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec:nth-of-type(1) { animation-delay: 0.03s; }
+        .gig-animated .gig-sec:nth-of-type(2) { animation-delay: 0.06s; }
+        .gig-animated .gig-sec:nth-of-type(3) { animation-delay: 0.09s; }
+        .gig-animated .gig-sec:nth-of-type(4) { animation-delay: 0.12s; }
+        .gig-animated .gig-sec:nth-of-type(5) { animation-delay: 0.15s; }
+        .gig-animated .gig-sec:nth-of-type(6) { animation-delay: 0.18s; }
+        .gig-animated .gig-sec:nth-of-type(n+7) { animation-delay: 0.21s; }
+      }
+      .gig-interactive {
+        transition: opacity 0.2s ease;
+        cursor: default;
+      }
+      .gig-interactive:hover {
+        opacity: 0.92;
+      }
+      .gig-sec {
+        outline: none;
+        cursor: default;
+      }
+      .gig-sec:focus-visible, .gig-sec:focus {
+        outline: 2px solid #1C1917;
+        outline-offset: 4px;
+      }
+      @media print {
+        svg { background-color: #FFFFFF !important; }
+        .gig-interactive:hover { opacity: 1 !important; }
+      }
+  
+    </style>
+    <linearGradient id="accentGradM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1C1917" />
+      <stop offset="100%" stop-color="#44403C" />
+    </linearGradient>
+    <linearGradient id="cardGradM" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
+    </linearGradient>
+    <filter id="softShadowM" x="-3%" y="-3%" width="106%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000000" flood-opacity="0.04" />
+    </filter>
+    
+    <pattern id="dotGridM" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#000000" opacity="0.035"/>
+    </pattern>
+    
+  </defs>
+  <!-- Background rect with clean hairline border -->
+  <rect width="400" height="1673" rx="16" fill="#FAFAF9"/>
+  <rect width="400" height="1673" rx="16" fill="url(#dotGridM)"/>
+  <rect width="398" height="1671" x="1" y="1" rx="15" fill="none" stroke="#E7E5E4" stroke-width="1"/>
+  <g class="gig-hero"><g id="sec-hero-mobile" class="font-sans">
+    
+  
+    <!-- Top badge bar -->
+    <g class="gig-badge-anim gig-interactive">
+      <rect x="16" y="16" width="368" height="24" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="28" cy="28" r="2.5" fill="#3B82F6"/>
+      <text x="36" y="31.5" font-family="'Fira Code', monospace" font-size="9" font-weight="700" fill="#78716C" letter-spacing="1">&gt;_ GITINFOGRAPHICS</text>
+      <circle cx="370" cy="28" r="2.5" fill="#10B981"/>
+    </g>
+    <text x="16" y="64" font-size="20" font-weight="800" fill="#1C1917" letter-spacing="-0.4">GitInfoGraphics —</text><text x="16" y="90" font-size="20" font-weight="800" fill="#1C1917" letter-spacing="-0.4">Development Roadmap &amp;</text><text x="16" y="116" font-size="20" font-weight="800" fill="#1C1917" letter-spacing="-0.4">Milestones</text><text x="16" y="144" font-size="12.5" font-weight="400" fill="#78716C">Deterministic rule-based engine for</text><text x="16" y="162" font-size="12.5" font-weight="400" fill="#78716C">generating Scandinavian minimalist SVG</text><text x="16" y="180" font-size="12.5" font-weight="400" fill="#78716C">infographics</text>
+    <rect x="16" y="206" width="220" height="18" rx="4" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+    <circle cx="24" cy="215" r="2" fill="#1C1917"/>
+    <text x="30" y="218.5" font-family="'Fira Code', monospace" font-size="8.5" font-weight="600" fill="#78716C">● SYS: DETERMINISTIC SVG 1.1</text>
+    
+    <line x1="16" y1="230" x2="384" y2="230" stroke="#E7E5E4" stroke-width="1"/>
+  </g></g>
+<g class="gig-sec" role="region" aria-label="Advanced Layout Options" tabindex="0"><g id="sec-feats-mobile" class="font-sans">
+    <text x="16" y="268" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">CAPABILITIES</text>
+    <text x="384" y="268" text-anchor="end" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#1C1917">5 MODULES</text>
+  
+    <g transform="translate(16, 278)">
+      <rect width="368" height="106" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Timeline Layout</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">Specialized visual timeline renderer</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">for changelogs, release histories, and</text><text x="50" y="74" font-size="11.5" font-weight="400" fill="#78716C">roadmaps (TimelineItem, branch points,</text><text x="50" y="90" font-size="11.5" font-weight="400" fill="#78716C">semantic node tags).</text></g>
+    <g transform="translate(16, 394)">
+      <rect width="368" height="89" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16v16H4zM9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Comparison Table</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">Side-by-side comparative feature</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">matrix with structured headers and</text><text x="50" y="74" font-size="11.5" font-weight="400" fill="#78716C">positive/negative indicators.</text></g>
+    <g transform="translate(16, 493)">
+      <rect width="368" height="89" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2l-4.35-4.35"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Callout &amp; Highlight Cards</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">Stylized blockquote cards for</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">testimonials, quotes, and primary</text><text x="50" y="74" font-size="11.5" font-weight="400" fill="#78716C">value propositions.</text></g>
+    <g transform="translate(16, 592)">
+      <rect width="368" height="89" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Grid Matrix Layout</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">Expandable 4-column grid layout for</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">dense feature lists with responsive</text><text x="50" y="74" font-size="11.5" font-weight="400" fill="#78716C">card sizing.</text></g>
+    <g transform="translate(16, 691)">
+      <rect width="368" height="106" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+    
+      <!-- Icon box -->
+      <rect x="12" y="14" width="30" height="30" rx="6" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+      <g transform="translate(18, 20) scale(0.75)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+      </g>
+      <text x="50" y="24" font-size="13" font-weight="700" fill="#1C1917">Smart Layout Auto-Detection</text>
+      <text x="50" y="42" font-size="11.5" font-weight="400" fill="#78716C">Heuristic detector choosing the ideal</text><text x="50" y="58" font-size="11.5" font-weight="400" fill="#78716C">visual layout based on repository</text><text x="50" y="74" font-size="11.5" font-weight="400" fill="#78716C">characteristics and confidence scoring</text><text x="50" y="90" font-size="11.5" font-weight="400" fill="#78716C">(detectSmartLayout).</text></g></g></g>
+<g class="gig-sec" role="region" aria-label="Module Decoupling &amp; Ecosystem" tabindex="0"><g id="sec-steps-mobile" class="font-sans">
+    <text x="16" y="829" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">QUICK START</text>
+    <text x="384" y="829" text-anchor="end" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#78716C">CLI</text>
+  
+    <g transform="translate(16, 839)">
+      <rect width="368" height="54" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="18" cy="27" r="11" fill="#F5F5F4" stroke="#1C1917" stroke-width="1.5"/>
+      <text x="18" y="30.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1917">1</text>
+      <text x="38" y="22" font-size="12.5" font-weight="700" fill="#1C1917">Standalone Engine Packages</text>
+    </g>
+    <g transform="translate(16, 903)">
+      <rect width="368" height="66" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="18" cy="33" r="11" fill="#F5F5F4" stroke="#1C1917" stroke-width="1.5"/>
+      <text x="18" y="36.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1917">2</text>
+      <text x="38" y="22" font-size="12.5" font-weight="700" fill="#1C1917">@gitinfographics/parser</text>
+    <text x="38" y="37" font-size="11" font-weight="400" fill="#78716C">Zero-DOM markdown tokenization,</text><text x="38" y="52" font-size="11" font-weight="400" fill="#78716C">table/code block extraction, badge</text></g>
+    <g transform="translate(16, 979)">
+      <rect width="368" height="66" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="18" cy="33" r="11" fill="#F5F5F4" stroke="#1C1917" stroke-width="1.5"/>
+      <text x="18" y="36.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1917">3</text>
+      <text x="38" y="22" font-size="12.5" font-weight="700" fill="#1C1917">@gitinfographics/analyzer</text>
+    <text x="38" y="37" font-size="11" font-weight="400" fill="#78716C">Heuristic classification, quantitative</text><text x="38" y="52" font-size="11" font-weight="400" fill="#78716C">telemetry mining, tech profiler, and</text></g>
+    <g transform="translate(16, 1055)">
+      <rect width="368" height="66" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="18" cy="33" r="11" fill="#F5F5F4" stroke="#1C1917" stroke-width="1.5"/>
+      <text x="18" y="36.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1917">4</text>
+      <text x="38" y="22" font-size="12.5" font-weight="700" fill="#1C1917">@gitinfographics/renderer</text>
+    <text x="38" y="37" font-size="11" font-weight="400" fill="#78716C">Zero-DOM Scandinavian minimalist SVG</text><text x="38" y="52" font-size="11" font-weight="400" fill="#78716C">vector engine, dual-viewport reflow,</text></g>
+    <g transform="translate(16, 1131)">
+      <rect width="368" height="74" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="18" cy="22" r="11" fill="#F5F5F4" stroke="#1C1917" stroke-width="1.5"/>
+      <text x="18" y="25.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1917">5</text>
+      <text x="38" y="22" font-size="12.5" font-weight="700" fill="#1C1917">NPM Publishing Pipeline</text>
+    
+      <rect x="38" y="32" width="316" height="26" rx="5" fill="#F8FAFC" stroke="#E7E5E4" stroke-width="0.75"/>
+      <text x="46" y="48" font-family="'Fira Code', monospace" font-size="11" fill="#334155">$ Automated release and workflo…</text>
+      <g transform="translate(336, 38) scale(0.55)" stroke="#78716C" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 4v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7.242a2 2 0 0 0-.602-1.43L16.083 2.57A2 2 0 0 0 14.668 2H10a2 2 0 0 0-2 2zM4 8H2v12a2 2 0 0 0 2 2h12v-2"/>
+      </g>
+      </g></g></g>
+<g class="gig-sec" role="region" aria-label="Analytics &amp; Monitoring" tabindex="0"><g id="sec-cl-mobile" class="font-sans">
+    <text x="16" y="1237" font-size="10.5" font-weight="700" fill="#1C1917" letter-spacing="1.5">ANALYTICS &amp; MONITORING</text>
+  
+    <g transform="translate(16, 1247)">
+      <rect width="368" height="60" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="18" r="3" fill="#1C1917"/>
+      <text x="25" y="21" font-size="12" font-weight="700" fill="#1C1917">Performance Benchmarking Suite</text>
+    <text x="25" y="35" font-size="10.5" font-weight="400" fill="#78716C">Automated SLA benchmarking</text><text x="25" y="49" font-size="10.5" font-weight="400" fill="#78716C">(scripts/benchmark.mjs, npm run benchmark)</text></g>
+    <g transform="translate(16, 1315)">
+      <rect width="368" height="60" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="18" r="3" fill="#1C1917"/>
+      <text x="25" y="21" font-size="12" font-weight="700" fill="#1C1917">Bundle Size Budget Enforcement</text>
+    <text x="25" y="35" font-size="10.5" font-weight="400" fill="#78716C">Automated size budget tracking</text><text x="25" y="49" font-size="10.5" font-weight="400" fill="#78716C">(scripts/bundle-size-budget.mjs, npm run</text></g>
+    <g transform="translate(16, 1383)">
+      <rect width="368" height="60" rx="8" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="14" cy="18" r="3" fill="#1C1917"/>
+      <text x="25" y="21" font-size="12" font-weight="700" fill="#1C1917">CI Workflows</text>
+    <text x="25" y="35" font-size="10.5" font-weight="400" fill="#78716C">GitHub Actions workflows</text><text x="25" y="49" font-size="10.5" font-weight="400" fill="#78716C">(.github/workflows/perf-benchmark.yml,</text></g></g></g>
+<g class="gig-sec" role="region" aria-label="📜 Completed Milestones" tabindex="0"><g id="sec-cb-content-block-0-mobile" class="font-sans">
+    <text x="16" y="1475" font-size="10.5" font-weight="700" fill="#1C1917" letter-spacing="1.5">📜 COMPLETED MILESTONES</text>
+    <g transform="translate(16, 1485)">
+      <rect width="368" height="100" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+  <text x="16" y="24" font-size="12" font-weight="400" fill="#78716C">All core roadmap milestones have been</text><text x="16" y="42" font-size="12" font-weight="400" fill="#78716C">designed, built, benchmarked, and verified</text><text x="16" y="60" font-size="12" font-weight="400" fill="#78716C">with 100% automated test coverage across</text><text x="16" y="78" font-size="12" font-weight="400" fill="#78716C">both desktop and mobile platforms:</text></g></g></g>
+<g id="sec-footer-mobile" class="font-sans">
+    <line x1="16" y1="1603" x2="384" y2="1603" stroke="#E7E5E4" stroke-width="1"/>
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <text x="200" y="1625" text-anchor="middle" font-size="10" font-weight="500" fill="#78716C">Generated with GitInfoGraphics</text>
+    </a>
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <text x="200" y="1641" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1C1917">github.com/benneberg/gitinfographics</text>
+    </a>
+  </g>
+</svg>

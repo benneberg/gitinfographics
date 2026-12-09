@@ -8,12 +8,13 @@ on:
       dry_run:
         description: 'Dry run verification (skip actual npm publish)'
         required: false
-        default: 'false'
+        default: false
         type: boolean
 
 concurrency:
-  group: publish-npm-${{ github.ref }}
-  cancel-in-progress: true
+  # One publish at a time, and never cancel one that is half way through.
+  group: publish-npm
+  cancel-in-progress: false
 
 jobs:
   build-test-and-publish:

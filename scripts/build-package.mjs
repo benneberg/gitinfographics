@@ -1,4 +1,6 @@
 import { build } from 'esbuild';
+import { rollup } from 'rollup';
+import dts from 'rollup-plugin-dts';
 import { execSync } from 'child_process';
 import path from 'path';
 import fs from 'fs';
@@ -23,9 +25,9 @@ if (!fs.existsSync(pkgDir)) {
 console.log(`[build] Building @gitinfographics/${pkgName}...`);
 
 const distDir = path.join(pkgDir, 'dist');
-if (!fs.existsSync(distDir)) {
-  fs.mkdirSync(distDir, { recursive: true });
-}
+// Always start clean so stale files from older builds can never end up in the published tarball.
+fs.rmSync(distDir, { recursive: true, force: true });
+fs.mkdirSync(distDir, { recursive: true });
 
 // 1. Copy LICENSE
 const rootLicense = path.join(rootDir, 'LICENSE');
@@ -60,14 +62,30 @@ await build({
   external: externals
 });
 
-// 5. Generate TypeScript declarations
+// 5. Generate TypeScript declarations.
+// tsc emits one .d.ts per source file with extensionless relative imports, which TypeScript projects
+// using moduleResolution node16/nodenext cannot resolve (the types silently become `any`).
+// So: emit to a scratch folder, then bundle each package into ONE self-contained declaration file,
+// published twice (index.d.ts for ESM consumers, index.d.cts for CJS consumers).
+const typesTmp = path.join(distDir, '.types');
+fs.rmSync(typesTmp, { recursive: true, force: true });
 try {
-  execSync(`npx tsc --project "${path.join(pkgDir, 'tsconfig.json')}" --emitDeclarationOnly`, {
-    cwd: rootDir,
-    stdio: 'inherit'
-  });
+  execSync(
+    `npx tsc --project "${path.join(pkgDir, 'tsconfig.json')}" --emitDeclarationOnly --declarationMap false --outDir "${typesTmp}"`,
+    { cwd: rootDir, stdio: 'inherit' }
+  );
 } catch (err) {
-  console.warn(`[warn] tsc declaration emit notice for ${pkgName}`);
+  console.error(`[error] TypeScript declaration emit failed for ${pkgName}`);
+  process.exit(1);
 }
+const bundle = await rollup({
+  input: path.join(typesTmp, 'index.d.ts'),
+  external: externals,
+  plugins: [dts()]
+});
+await bundle.write({ file: path.join(distDir, 'index.d.ts'), format: 'es' });
+await bundle.write({ file: path.join(distDir, 'index.d.cts'), format: 'es' });
+await bundle.close();
+fs.rmSync(typesTmp, { recursive: true, force: true });
 
 console.log(`[build] Successfully built @gitinfographics/${pkgName}`);

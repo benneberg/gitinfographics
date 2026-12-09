@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="svg-desktop-title" aria-describedby="svg-desktop-desc" viewBox="0 0 880 1380" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="" style="max-width: 100%; height: auto; display: block; background-color:#FAFAF9; border-radius: 16px;">
+  <title id="svg-desktop-title">GitInfoGraphics Architecture - Infographic</title>
+  <desc id="svg-desktop-desc">Project: GitInfoGraphics Architecture. Overview: This document describes the architectural principles, component layers, and mathematical layout models governing the GitInfoGraphics engine.. Key metrics: lines 40, Dependencies 0 Deps. Features: Zero-DOM Headless Decoupling: ; Client-side React SPAs: ; Headless Node.js automation scripts: ; GitHub Actions CI workers: ; Standalone CLI utilities: ; Deterministic Heuristics Over LLM Non-Determinism: . Tech stack: JavaScript, Go, Node.js, React. Design Principles: All core pipeline modules in src/engine/ operate purely on strings, arrays, and plain JavaScript objects. They have no dependency on window, document, DOM nodes, or browser canvas APIs. This allows identical execution inside: Infographics must update predictably. If a developer edits a single sentence in their README, only the corresponding card s…. Canvas Exporter (src/export/CanvasExporter.ts): Provides multi-format canvas presets ; GitHub README Desktop (880px) ; GitHub README Mobile (400px) ; Twitter/X Post (1200×675) ; LinkedIn Post (1080×1080) ; Instagram Story (1080×1920) .</desc>
+  
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Fira+Code:wght@400;500;600&amp;display=swap');
+      .font-sans { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Fira Code', monospace; }
+      
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes gigFadeIn {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+        .gig-animated .gig-hero {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec:nth-of-type(1) { animation-delay: 0.03s; }
+        .gig-animated .gig-sec:nth-of-type(2) { animation-delay: 0.06s; }
+        .gig-animated .gig-sec:nth-of-type(3) { animation-delay: 0.09s; }
+        .gig-animated .gig-sec:nth-of-type(4) { animation-delay: 0.12s; }
+        .gig-animated .gig-sec:nth-of-type(5) { animation-delay: 0.15s; }
+        .gig-animated .gig-sec:nth-of-type(6) { animation-delay: 0.18s; }
+        .gig-animated .gig-sec:nth-of-type(n+7) { animation-delay: 0.21s; }
+      }
+      .gig-interactive {
+        transition: opacity 0.2s ease;
+        cursor: default;
+      }
+      .gig-interactive:hover {
+        opacity: 0.92;
+      }
+      .gig-sec {
+        outline: none;
+        cursor: default;
+      }
+      .gig-sec:focus-visible, .gig-sec:focus {
+        outline: 2px solid #1C1917;
+        outline-offset: 4px;
+      }
+      @media print {
+        svg { background-color: #FFFFFF !important; }
+        .gig-interactive:hover { opacity: 1 !important; }
+      }
+  
+    </style>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1C1917" />
+      <stop offset="100%" stop-color="#44403C" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
+    </linearGradient>
+    <filter id="softShadow" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000000" flood-opacity="0.04" />
+    </filter>
+    <clipPath id="cardClip">
+      <rect rx="12" ry="12" width="800" height="500" />
+    </clipPath>
+    
+    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#000000" opacity="0.035"/>
+    </pattern>
+    
+  </defs>
+  <!-- Background rect with clean hairline border -->
+  <rect width="880" height="1380" rx="16" fill="#FAFAF9"/>
+  <rect width="880" height="1380" rx="16" fill="url(#dotGrid)"/>
+  <rect width="878" height="1378" x="1" y="1" rx="15" fill="none" stroke="#E7E5E4" stroke-width="1"/>
+  <g class="gig-hero"><g id="sec-hero" class="font-sans">
+    
+  
+    <g class="gig-badge-anim gig-interactive">
+      <rect x="40" y="40" width="800" height="28" rx="14" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="54" cy="54" r="3" fill="#3B82F6"/>
+      <text x="64" y="58" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">&gt;_ GITINFOGRAPHICS</text>
+      <circle cx="720" cy="54" r="3.5" fill="#10B981"/>
+      <text x="732" y="58" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#1C1917" letter-spacing="1">DETERMINISTIC</text>
+    </g>
+    <text x="40" y="98" font-size="28" font-weight="800" fill="#1C1917" letter-spacing="-0.5">GitInfoGraphics Architecture</text><text x="40" y="136" font-size="14.5" font-weight="400" fill="#78716C">This document describes the architectural principles, component layers,</text><text x="40" y="158" font-size="14.5" font-weight="400" fill="#78716C">and mathematical layout models governing the GitInfoGraphics engine.</text>
+    <rect x="40" y="190" width="286" height="20" rx="4" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="0.75"/>
+    <circle cx="50" cy="200" r="2.5" fill="#1C1917"/>
+    <text x="58" y="204" font-family="'Fira Code', monospace" font-size="9" font-weight="600" fill="#78716C">● SYS: 100% DETERMINISTIC • ZERO TELEMETRY</text>
+    
+    <line x1="40" y1="214" x2="840" y2="214" stroke="#E7E5E4" stroke-width="1"/>
+  </g></g>
+<g class="gig-sec" role="region" aria-label="stats" tabindex="0"><g id="sec-stats" class="font-sans">
+    <text x="40" y="266" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">ENGINE PERFORMANCE</text>
+    <text x="840" y="266" text-anchor="end" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#10B981" letter-spacing="1.5">100% DETERMINISTIC</text>
+  
+    <g class="gig-card-anim gig-interactive" transform="translate(40, 276)">
+      <rect width="393" height="108" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+      
+      <!-- Top row: Label & Semantic Icon -->
+      <text x="18" y="24" font-size="12" font-weight="600" fill="#78716C" letter-spacing="0.3">lines</text>
+      
+      <g transform="translate(361, 12) scale(0.65)" stroke="#F59E0B" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </g>
+      
+
+      <!-- Value -->
+      <text x="18" y="58" font-size="26" font-weight="800" fill="#1C1917">40</text>
+    
+      <!-- Progress underline bar -->
+      <rect x="18" y="70" width="357" height="3" rx="1.5" fill="#E2E8F0"/>
+      <rect x="18" y="70" width="232.05" height="3" rx="1.5" fill="#F59E0B"/>
+      <!-- Context subtitle -->
+      <text x="18" y="92" font-size="10.5" font-weight="500" fill="#78716C">Sub-frame render</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(447, 276)">
+      <rect width="393" height="108" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+      
+      <!-- Top row: Label & Semantic Icon -->
+      <text x="18" y="24" font-size="12" font-weight="600" fill="#78716C" letter-spacing="0.3">Dependencies</text>
+      
+      <g transform="translate(361, 12) scale(0.65)" stroke="#3B82F6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 6l-9.5 9.5-5-5L1 18m22-12h-6m6 0v6"/>
+      </g>
+      
+
+      <!-- Value -->
+      <text x="18" y="58" font-size="26" font-weight="800" fill="#1C1917">0 Deps</text>
+    
+      <!-- Progress underline bar -->
+      <rect x="18" y="70" width="357" height="3" rx="1.5" fill="#E2E8F0"/>
+      <rect x="18" y="70" width="285.6" height="3" rx="1.5" fill="#3B82F6"/>
+      <!-- Context subtitle -->
+      <text x="18" y="92" font-size="10.5" font-weight="500" fill="#78716C">Visitor retention</text>
+      </g></g></g>
+<g class="gig-sec" role="region" aria-label="Design Principles" tabindex="0"><g id="sec-features" class="font-sans">
+    <text x="40" y="432" font-family="'Fira Code', monospace" font-size="11" font-weight="700" fill="#78716C" letter-spacing="1.5">CORE CAPABILITIES</text>
+    <text x="840" y="432" text-anchor="end" font-family="'Fira Code', monospace" font-size="11" font-weight="700" fill="#1C1917" letter-spacing="1.5">6 MODULES</text>
+  
+    <g class="gig-card-anim gig-interactive" transform="translate(40, 444)">
+      <rect width="257.3333333333333" height="92" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+    
+      <!-- Left icon container box -->
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="1"/>
+      <g transform="translate(23, 23) scale(0.9)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3"/>
+      </g>
+      <text x="62" y="28" font-size="14" font-weight="700" fill="#1C1917">Zero-DOM Headless Decoupl…</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(311.3333333333333, 444)">
+      <rect width="257.3333333333333" height="92" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+    
+      <!-- Left icon container box -->
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="1"/>
+      <g transform="translate(23, 23) scale(0.9)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </g>
+      <text x="62" y="28" font-size="14" font-weight="700" fill="#1C1917">Client-side React SPAs</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(582.6666666666666, 444)">
+      <rect width="257.3333333333333" height="92" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+    
+      <!-- Left icon container box -->
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="1"/>
+      <g transform="translate(23, 23) scale(0.9)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2l-4.35-4.35"/>
+      </g>
+      <text x="62" y="28" font-size="14" font-weight="700" fill="#1C1917">Headless Node.js automati…</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(40, 550)">
+      <rect width="257.3333333333333" height="92" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+    
+      <!-- Left icon container box -->
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="1"/>
+      <g transform="translate(23, 23) scale(0.9)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 4v6h-6M1 20v-6h6M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+      </g>
+      <text x="62" y="28" font-size="14" font-weight="700" fill="#1C1917">GitHub Actions CI workers</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(311.3333333333333, 550)">
+      <rect width="257.3333333333333" height="92" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+    
+      <!-- Left icon container box -->
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="1"/>
+      <g transform="translate(23, 23) scale(0.9)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 17l6-6-6-6M12 19h8"/>
+      </g>
+      <text x="62" y="28" font-size="14" font-weight="700" fill="#1C1917">Standalone CLI utilities</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(582.6666666666666, 550)">
+      <rect width="257.3333333333333" height="92" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+    
+      <!-- Left icon container box -->
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="1"/>
+      <g transform="translate(23, 23) scale(0.9)" stroke="#1C1917" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16v16H4zM9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+      </g>
+      <text x="62" y="28" font-size="14" font-weight="700" fill="#1C1917">Deterministic Heuristics …</text>
+      </g></g></g>
+<g class="gig-sec" role="region" aria-label="Tech Stack" tabindex="0"><g id="sec-tech-stack" class="font-sans">
+    <text x="40" y="694" font-family="'Fira Code', monospace" font-size="11" font-weight="700" fill="#78716C" letter-spacing="1.5">TECHNOLOGY STACK</text>
+    <text x="840" y="694" text-anchor="end" font-family="'Fira Code', monospace" font-size="11" font-weight="700" fill="#78716C" letter-spacing="1.5">MODERN ESM</text>
+  
+    <g class="gig-card-anim gig-interactive" transform="translate(40, 706)">
+      <rect width="192.5" height="36" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="18" r="3.5" fill="#F7DF1E"/>
+      <text x="28" y="22" font-size="12" font-weight="600" fill="#1C1917">JavaScript</text>
+    </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(242.5, 706)">
+      <rect width="192.5" height="36" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="18" r="3.5" fill="#00ADD8"/>
+      <text x="28" y="22" font-size="12" font-weight="600" fill="#1C1917">Go</text>
+    </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(445, 706)">
+      <rect width="192.5" height="36" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="18" r="3.5" fill="#339933"/>
+      <text x="28" y="22" font-size="12" font-weight="600" fill="#1C1917">Node.js</text>
+    </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(647.5, 706)">
+      <rect width="192.5" height="36" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="18" r="3.5" fill="#61DAFB"/>
+      <text x="28" y="22" font-size="12" font-weight="600" fill="#1C1917">React</text>
+    </g></g></g>
+<g class="gig-sec" role="region" aria-label="Design Principles" tabindex="0"><g id="sec-content-block" class="font-sans">
+    <text x="40" y="794" font-size="11" font-weight="700" fill="#1C1917" letter-spacing="1.5">DESIGN PRINCIPLES</text>
+    <g class="gig-card-anim gig-interactive" transform="translate(40, 806)">
+      <rect width="800" height="132" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+  <text x="20" y="28" font-size="12.5" font-weight="400" fill="#78716C">All core pipeline modules in src/engine/ operate purely on strings, arrays,</text><text x="20" y="48" font-size="12.5" font-weight="400" fill="#78716C">and plain JavaScript objects. They have no dependency on window, document, DOM</text><text x="20" y="68" font-size="12.5" font-weight="400" fill="#78716C">nodes, or browser canvas APIs. This allows identical execution inside:</text><text x="20" y="88" font-size="12.5" font-weight="400" fill="#78716C">Infographics must update predictably. If a developer edits a single sentence</text><text x="20" y="108" font-size="12.5" font-weight="400" fill="#78716C">in their README, only the corresponding card s…</text></g></g></g>
+<g class="gig-sec" role="region" aria-label="Canvas Exporter (src/export/CanvasExporter.ts)" tabindex="0"><g id="sec-content-list" class="font-sans">
+    <text x="40" y="984" font-size="11" font-weight="700" fill="#1C1917" letter-spacing="1.5">CANVAS EXPORTER (SRC/EXPORT/CANVASEXPORTER.TS)</text>
+  
+    <g transform="translate(40, 996)">
+      <rect width="394" height="76" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="20" r="3.5" fill="#1C1917"/>
+      <text x="28" y="24" font-size="13" font-weight="700" fill="#1C1917">Provides multi-format canvas presets</text>
+    </g>
+    <g transform="translate(446, 996)">
+      <rect width="394" height="76" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="20" r="3.5" fill="#1C1917"/>
+      <text x="28" y="24" font-size="13" font-weight="700" fill="#1C1917">GitHub README Desktop (880px)</text>
+    </g>
+    <g transform="translate(40, 1084)">
+      <rect width="394" height="76" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="20" r="3.5" fill="#1C1917"/>
+      <text x="28" y="24" font-size="13" font-weight="700" fill="#1C1917">GitHub README Mobile (400px)</text>
+    </g>
+    <g transform="translate(446, 1084)">
+      <rect width="394" height="76" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="20" r="3.5" fill="#1C1917"/>
+      <text x="28" y="24" font-size="13" font-weight="700" fill="#1C1917">Twitter/X Post (1200×675)</text>
+    </g>
+    <g transform="translate(40, 1172)">
+      <rect width="394" height="76" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="20" r="3.5" fill="#1C1917"/>
+      <text x="28" y="24" font-size="13" font-weight="700" fill="#1C1917">LinkedIn Post (1080×1080)</text>
+    </g>
+    <g transform="translate(446, 1172)">
+      <rect width="394" height="76" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="16" cy="20" r="3.5" fill="#1C1917"/>
+      <text x="28" y="24" font-size="13" font-weight="700" fill="#1C1917">Instagram Story (1080×1920)</text>
+    </g></g></g>
+<g id="sec-footer" class="font-sans">
+    <line x1="40" y1="1284" x2="840" y2="1284" stroke="#E7E5E4" stroke-width="1"/>
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <text x="40" y="1316" font-size="11" font-weight="500" fill="#78716C">Generated with GitInfoGraphics</text>
+    </a>
+  
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <g transform="translate(560, 1300)">
+        <rect width="280" height="30" rx="15" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadow)"/>
+        <g transform="translate(14, 7) scale(0.68)" fill="#1C1917">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+        </g>
+        <text x="140" y="19" text-anchor="middle" font-family="'Fira Code', monospace" font-size="10.5" font-weight="600" fill="#1C1917">github.com/benneberg/gitinf…</text>
+        <g transform="translate(256, 8) scale(0.6)" fill="#F59E0B">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </g>
+      </g>
+    </a>
+    </g>
+</svg>

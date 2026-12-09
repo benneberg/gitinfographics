@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="svg-mobile-title" aria-describedby="svg-mobile-desc" viewBox="0 0 400 406" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="" style="max-width: 100%; height: auto; display: block; background-color:#FAFAF9; border-radius: 16px;">
+  <title id="svg-mobile-title">Untitled Project - Mobile Infographic</title>
+  <desc id="svg-mobile-desc">Project: Untitled Project. Key metrics: Uptime 99.99, Latency 4.2, Throughput 10,000, P99 Latency 4.2ms.</desc>
+  
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Fira+Code:wght@400;500;600&amp;display=swap');
+      .font-sans { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+      .font-mono { font-family: 'Fira Code', monospace; }
+      
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes gigFadeIn {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+        .gig-animated .gig-hero {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec {
+          animation: gigFadeIn 0.35s ease-out both;
+          will-change: opacity;
+        }
+        .gig-animated .gig-sec:nth-of-type(1) { animation-delay: 0.03s; }
+        .gig-animated .gig-sec:nth-of-type(2) { animation-delay: 0.06s; }
+        .gig-animated .gig-sec:nth-of-type(3) { animation-delay: 0.09s; }
+        .gig-animated .gig-sec:nth-of-type(4) { animation-delay: 0.12s; }
+        .gig-animated .gig-sec:nth-of-type(5) { animation-delay: 0.15s; }
+        .gig-animated .gig-sec:nth-of-type(6) { animation-delay: 0.18s; }
+        .gig-animated .gig-sec:nth-of-type(n+7) { animation-delay: 0.21s; }
+      }
+      .gig-interactive {
+        transition: opacity 0.2s ease;
+        cursor: default;
+      }
+      .gig-interactive:hover {
+        opacity: 0.92;
+      }
+      .gig-sec {
+        outline: none;
+        cursor: default;
+      }
+      .gig-sec:focus-visible, .gig-sec:focus {
+        outline: 2px solid #1C1917;
+        outline-offset: 4px;
+      }
+      @media print {
+        svg { background-color: #FFFFFF !important; }
+        .gig-interactive:hover { opacity: 1 !important; }
+      }
+  
+    </style>
+    <linearGradient id="accentGradM" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1C1917" />
+      <stop offset="100%" stop-color="#44403C" />
+    </linearGradient>
+    <linearGradient id="cardGradM" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
+    </linearGradient>
+    <filter id="softShadowM" x="-3%" y="-3%" width="106%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000000" flood-opacity="0.04" />
+    </filter>
+    
+    <pattern id="dotGridM" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#000000" opacity="0.035"/>
+    </pattern>
+    
+  </defs>
+  <!-- Background rect with clean hairline border -->
+  <rect width="400" height="406" rx="16" fill="#FAFAF9"/>
+  <rect width="400" height="406" rx="16" fill="url(#dotGridM)"/>
+  <rect width="398" height="404" x="1" y="1" rx="15" fill="none" stroke="#E7E5E4" stroke-width="1"/>
+  <g class="gig-hero"><g id="sec-hero-mobile" class="font-sans">
+    
+  
+    <!-- Top badge bar -->
+    <g class="gig-badge-anim gig-interactive">
+      <rect x="16" y="16" width="368" height="24" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+      <circle cx="28" cy="28" r="2.5" fill="#3B82F6"/>
+      <text x="36" y="31.5" font-family="'Fira Code', monospace" font-size="9" font-weight="700" fill="#78716C" letter-spacing="1">&gt;_ GITINFOGRAPHICS</text>
+      <circle cx="370" cy="28" r="2.5" fill="#10B981"/>
+    </g>
+    <text x="16" y="64" font-size="20" font-weight="800" fill="#1C1917" letter-spacing="-0.4">Untitled Project</text>
+    <line x1="16" y1="94" x2="384" y2="94" stroke="#E7E5E4" stroke-width="1"/>
+  </g></g>
+<g class="gig-sec" role="region" aria-label="stats" tabindex="0"><g id="sec-stats-mobile" class="font-sans">
+    <text x="16" y="132" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#78716C" letter-spacing="1.5">KEY METRICS</text>
+    <text x="384" y="132" text-anchor="end" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="#10B981">100% DETERMINISTIC</text>
+  
+    <g class="gig-card-anim gig-interactive" transform="translate(16, 142)">
+      <rect width="179" height="82" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+      <text x="14" y="20" font-size="11" font-weight="600" fill="#78716C">Uptime</text>
+      
+      <g transform="translate(153, 9) scale(0.55)" stroke="#F59E0B" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </g>
+      
+      <text x="14" y="46" font-size="20" font-weight="800" fill="#1C1917">99.99</text>
+    
+      <rect x="14" y="56" width="151" height="2.5" rx="1.25" fill="#E2E8F0"/>
+      <rect x="14" y="56" width="98.15" height="2.5" rx="1.25" fill="#F59E0B"/>
+      <text x="14" y="72" font-size="9.5" font-weight="500" fill="#78716C">Verified metric</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(205, 142)">
+      <rect width="179" height="82" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+      <text x="14" y="20" font-size="11" font-weight="600" fill="#78716C">Latency</text>
+      
+      <g transform="translate(153, 9) scale(0.55)" stroke="#3B82F6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </g>
+      
+      <text x="14" y="46" font-size="20" font-weight="800" fill="#1C1917">4.2</text>
+    
+      <rect x="14" y="56" width="151" height="2.5" rx="1.25" fill="#E2E8F0"/>
+      <rect x="14" y="56" width="120.80000000000001" height="2.5" rx="1.25" fill="#3B82F6"/>
+      <text x="14" y="72" font-size="9.5" font-weight="500" fill="#78716C">Tested</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(16, 234)">
+      <rect width="179" height="82" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+      <text x="14" y="20" font-size="11" font-weight="600" fill="#78716C">Throughput</text>
+      
+      <g transform="translate(153, 9) scale(0.55)" stroke="#10B981" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </g>
+      
+      <text x="14" y="46" font-size="20" font-weight="800" fill="#1C1917">10,000</text>
+    
+      <rect x="14" y="56" width="151" height="2.5" rx="1.25" fill="#E2E8F0"/>
+      <rect x="14" y="56" width="147.98" height="2.5" rx="1.25" fill="#10B981"/>
+      <text x="14" y="72" font-size="9.5" font-weight="500" fill="#78716C">Verified metric</text>
+      </g>
+    <g class="gig-card-anim gig-interactive" transform="translate(205, 234)">
+      <rect width="179" height="82" rx="10" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#softShadowM)"/>
+      <text x="14" y="20" font-size="11" font-weight="600" fill="#78716C">P99 Latency</text>
+      
+      <g transform="translate(153, 9) scale(0.55)" stroke="#8B5CF6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </g>
+      
+      <text x="14" y="46" font-size="20" font-weight="800" fill="#1C1917">4.2ms</text>
+    
+      <rect x="14" y="56" width="151" height="2.5" rx="1.25" fill="#E2E8F0"/>
+      <rect x="14" y="56" width="128.35" height="2.5" rx="1.25" fill="#8B5CF6"/>
+      <text x="14" y="72" font-size="9.5" font-weight="500" fill="#78716C">Tested</text>
+      </g></g></g>
+<g id="sec-footer-mobile" class="font-sans">
+    <line x1="16" y1="336" x2="384" y2="336" stroke="#E7E5E4" stroke-width="1"/>
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <text x="200" y="358" text-anchor="middle" font-size="10" font-weight="500" fill="#78716C">Generated with GitInfoGraphics</text>
+    </a>
+    <a href="https://github.com/benneberg/gitinfographics" xlink:href="https://github.com/benneberg/gitinfographics" target="_blank" rel="noopener noreferrer" style="cursor: pointer;">
+      <text x="200" y="374" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1C1917">github.com/benneberg/gitinfographics</text>
+    </a>
+  </g>
+</svg>

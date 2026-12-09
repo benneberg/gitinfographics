@@ -41,3 +41,11 @@ describe('@gitinfographics/parser', () => {
     expect(doc.badges[0].url).toContain('shields.io');
   });
 });
+
+describe('cleanMarkdownText HTML handling', () => {
+  it('removes layout HTML but keeps generic-looking prose', () => {
+    expect(cleanMarkdownText('<details> <summary>More</summary> See below </details>')).toBe('More See below');
+    expect(cleanMarkdownText('<p align="center"><img src="x.png"> Hello</p>')).toBe('Hello');
+    expect(cleanMarkdownText('Returns Array<string> of names')).toBe('Returns Array<string> of names');
+  });
+});

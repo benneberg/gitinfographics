@@ -41,7 +41,7 @@ for (const pkg of packages) {
   }
 
   // 2. Check built files
-  const distFiles = isCli ? ['bin.js'] : ['index.js', 'index.cjs', 'index.d.ts'];
+  const distFiles = isCli ? ['bin.js'] : ['index.js', 'index.cjs', 'index.d.ts', 'index.d.cts'];
   for (const f of distFiles) {
     const filePath = path.join(pkgDir, 'dist', f);
     if (!fs.existsSync(filePath)) {

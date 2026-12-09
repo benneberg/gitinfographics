@@ -426,7 +426,7 @@ export function rHero(spec: InfographicSpec, t: ThemeConfig, y: number, options?
     <g class="gig-badge-anim gig-interactive">
       <rect x="${PAD}" y="${y}" width="${CW}" height="28" rx="14" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
       <circle cx="${PAD + 14}" cy="${y + 14}" r="3" fill="#3B82F6"/>
-      <text x="${PAD + 24}" y="${y + 18}" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="${t.textMuted}" letter-spacing="1.5">&gt;_ GITINFOGRAPHICS • v3.2</text>
+      <text x="${PAD + 24}" y="${y + 18}" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="${t.textMuted}" letter-spacing="1.5">&gt;_ GITINFOGRAPHICS</text>
       <circle cx="${PAD + CW - 120}" cy="${y + 14}" r="3.5" fill="#10B981"/>
       <text x="${PAD + CW - 108}" y="${y + 18}" font-family="'Fira Code', monospace" font-size="10" font-weight="700" fill="${t.text}" letter-spacing="1">DETERMINISTIC</text>
     </g>
@@ -1178,7 +1178,7 @@ export function rHeroMobile(spec: InfographicSpec, t: ThemeConfig, y: number, op
     <g class="gig-badge-anim gig-interactive">
       <rect x="${MOBILE_PAD}" y="${y}" width="${MOBILE_CW}" height="24" rx="12" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1"/>
       <circle cx="${MOBILE_PAD + 12}" cy="${y + 12}" r="2.5" fill="#3B82F6"/>
-      <text x="${MOBILE_PAD + 20}" y="${y + 15.5}" font-family="'Fira Code', monospace" font-size="9" font-weight="700" fill="${t.textMuted}" letter-spacing="1">&gt;_ GITINFOGRAPHICS • v3.2</text>
+      <text x="${MOBILE_PAD + 20}" y="${y + 15.5}" font-family="'Fira Code', monospace" font-size="9" font-weight="700" fill="${t.textMuted}" letter-spacing="1">&gt;_ GITINFOGRAPHICS</text>
       <circle cx="${MOBILE_PAD + MOBILE_CW - 14}" cy="${y + 12}" r="2.5" fill="#10B981"/>
     </g>
     `;

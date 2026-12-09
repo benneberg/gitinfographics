@@ -83,4 +83,50 @@ run(`${bin} generate --input README.md --output out.png --scale 1`);
 const png = fs.readFileSync(path.join(tmp, 'out.png'));
 if (png.subarray(1, 4).toString() !== 'PNG') throw new Error('CLI PNG output wrong');
 console.log(`[smoke] CLI svg (${svg.length} B) and png (${png.length} B) ok`);
+
+// ---- TypeScript consumers: the published .d.ts must resolve under every module setting ----
+// (Regression: per-file declarations with extensionless imports broke node16/nodenext users, whose
+// imports silently became `any` or failed with "no exported member".)
+const tsc = path.join(root, 'node_modules', '.bin', 'tsc');
+const tsSource = `
+import { parseMD, type ParsedDoc } from '@gitinfographics/parser';
+import { buildRuleSpec, type InfographicSpec } from '@gitinfographics/analyzer';
+import { renderSVG, safeHttpUrl, THEMES } from '@gitinfographics/renderer';
+const doc: ParsedDoc = parseMD('# x');
+const spec: InfographicSpec = buildRuleSpec(doc, null);
+const svg: string = renderSVG(spec, 'midnight', { layout: 'mobile' });
+export const info: [number, number, boolean] = [svg.length, Object.keys(THEMES).length, safeHttpUrl('javascript:1') === ''];
+// If the types had silently degraded to \`any\`, this directive would be unused and tsc would fail.
+// @ts-expect-error title is a string
+export const wrong: number = doc.title;
+`;
+const tsCases = {
+  'ts-nodenext-esm': { type: 'module', module: 'nodenext', moduleResolution: 'nodenext' },
+  'ts-nodenext-cjs': { type: 'commonjs', module: 'nodenext', moduleResolution: 'nodenext' },
+  'ts-bundler': { type: 'module', module: 'esnext', moduleResolution: 'bundler' },
+};
+for (const [dir, c] of Object.entries(tsCases)) {
+  const d = path.join(tmp, dir);
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, 'package.json'), JSON.stringify({ type: c.type }));
+  fs.writeFileSync(path.join(d, 'a.ts'), tsSource);
+  fs.writeFileSync(
+    path.join(d, 'tsconfig.json'),
+    JSON.stringify({
+      compilerOptions: {
+        module: c.module, moduleResolution: c.moduleResolution, target: 'es2022',
+        strict: true, noEmit: true, skipLibCheck: false, types: [],
+      },
+      files: ['a.ts'],
+    }),
+  );
+  try {
+    run(`"${tsc}" -p tsconfig.json`, d);
+  } catch (e) {
+    console.error(`[smoke] TypeScript consumer check FAILED (${dir}):\n${e.stdout || ''}${e.stderr || ''}`);
+    process.exit(1);
+  }
+}
+console.log('[smoke] TypeScript types ok (nodenext ESM, nodenext CJS, bundler)');
+
 console.log('=== SMOKE TEST PASSED ===');

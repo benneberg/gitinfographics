@@ -1,0 +1,7 @@
+node_modules
+dist
+packages/*/dist
+.git
+.tmp-cli-test
+*.tgz
+.github
