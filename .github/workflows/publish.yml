@@ -61,13 +61,9 @@ jobs:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -n "${NPM_TOKEN:-}" ]; then
-            echo "Authenticating with NPM_TOKEN (initial bootstrap mode)..."
-            printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_TOKEN}" > ~/.npmrc
-          else
-            echo "Using OIDC Trusted Publishing (token-free mode)..."
-          fi
+          trap 'rm -f ~/.npmrc' EXIT
           for pkg in parser analyzer renderer cli; do
+            rm -f ~/.npmrc
             name=$(node -p "require('./packages/$pkg/package.json').name")
             version=$(node -p "require('./packages/$pkg/package.json').version")
             if npm view "${name}@${version}" version >/dev/null 2>&1; then
@@ -75,5 +71,15 @@ jobs:
               continue
             fi
             echo "Publishing ${name}@${version}..."
-            npm publish "./packages/$pkg" --access public --provenance
+            if npm publish "./packages/$pkg" --access public --provenance; then
+              echo "Published ${name}@${version} via OIDC Trusted Publishing"
+            elif [ -n "${NPM_TOKEN:-}" ]; then
+              echo "OIDC not configured for ${name}; retrying with NPM_TOKEN..."
+              printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_TOKEN}" > ~/.npmrc
+              npm publish "./packages/$pkg" --access public --provenance
+              rm -f ~/.npmrc
+            else
+              echo "Error: OIDC Trusted Publishing failed for ${name} and NPM_TOKEN secret is not set." >&2
+              exit 1
+            fi
           done
