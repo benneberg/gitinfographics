@@ -13,3 +13,6 @@ coverage/
 *.d.ts.map
 packages/*/src/*.d.ts
 .vite/
+
+# CCC output is generated in CI (see .github/workflows/ccc.yml) and uploaded as an artifact
+.llm-context/

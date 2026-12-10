@@ -4,8 +4,16 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    groups:
+      # One PR per week for all minor and patch updates. Major updates (vite, vitest,
+      # typescript, react, tailwind ...) stay separate so each one can be reviewed on its own.
+      minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

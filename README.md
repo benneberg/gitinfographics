@@ -159,6 +159,8 @@ npm run dev        # studio at http://localhost:3000
 | `npm run smoke` | Install the packed tarballs into an empty project and run them |
 | `npm run cli -- generate --input README.md` | Run the CLI from source |
 
+**Self-hosting:** the studio is a static site. Run `npm run build` and serve the `dist/` folder from any static host. If it is served from a sub-path (such as GitHub Pages at `/repo-name/`), build with `VITE_BASE_PATH=/repo-name/`.
+
 Contributions are welcome: see [CONTRIBUTING.md](./CONTRIBUTING.md). If the infographic looks wrong for your README, please open a ["bad output" issue](https://github.com/benneberg/gitinfographics/issues/new/choose); real READMEs are the best test data.
 
 ## Studio features
